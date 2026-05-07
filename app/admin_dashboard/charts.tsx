@@ -39,15 +39,15 @@ export function DonutChart({ data }: { data: any[] }) {
   const total = data.reduce((sum, item) => sum + item.value, 0);
 
   return (
-    <div className="relative w-full h-full flex flex-col items-center justify-center">
-      <ResponsiveContainer width="100%" height={200}>
+    <div className="relative w-full h-full flex flex-col items-center justify-center min-h-[150px]">
+      <ResponsiveContainer width="100%" height="100%">
         <PieChart>
           <Pie
             data={data}
             cx="50%"
             cy="50%"
-            innerRadius={60}
-            outerRadius={80}
+            innerRadius="65%"
+            outerRadius="85%"
             paddingAngle={2}
             dataKey="value"
             stroke="none"

@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
-  variable: "--font-inter",
+  variable: "--font-inter-next",
   subsets: ["latin"],
 });
 
@@ -23,9 +23,11 @@ export default function RootLayout({
       className={`${inter.variable} h-full antialiased`}
     >
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
       </head>
-      <body className="bg-background text-on-background font-body-sm text-body-sm h-screen overflow-hidden flex">{children}</body>
+      <body className="bg-background text-on-background font-body-sm text-body-sm h-screen w-full overflow-hidden flex">{children}</body>
     </html>
   );
 }

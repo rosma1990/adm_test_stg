@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tests realizados - AGA Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#fdfcff",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "on-secondary-fixed": "#2b0053",
+                        "tertiary-fixed": "#d3e4fe",
+                        "surface-container": "#eceef0",
+                        "on-surface-variant": "#414751",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#001c37",
+                        "outline-variant": "#c1c7d2",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary-fixed-variant": "#5c2e8f",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "background": "#f7f9fb",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary": "#005ea1",
+                        "surface-tint": "#0061a5",
+                        "outline": "#717782",
+                        "error-container": "#ffdad6",
+                        "surface": "#f7f9fb",
+                        "on-primary-container": "#fdfcff",
+                        "primary-fixed": "#d2e4ff",
+                        "primary-container": "#2b78bf",
+                        "on-primary-fixed-variant": "#00497e",
+                        "on-secondary-container": "#542687",
+                        "primary-fixed-dim": "#a0caff",
+                        "secondary-fixed": "#efdbff",
+                        "surface-dim": "#d8dadc",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-container": "#66768d",
+                        "surface-container-low": "#f2f4f6",
+                        "secondary": "#7548a9",
+                        "surface-container-high": "#e6e8ea",
+                        "on-background": "#191c1e",
+                        "secondary-container": "#c696fd",
+                        "tertiary": "#4d5d73",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#a0caff",
+                        "secondary-fixed-dim": "#dbb8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "sm": "0.5rem",
+                        "md": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "container-max": "1440px",
+                        "xs": "0.25rem",
+                        "gutter": "1rem"
+                    },
+                    "fontFamily": {
+                        "h3": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h2": ["Inter"],
+                        "h1": ["Inter"],
+                        "label-xs": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h3": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "h1": ["36px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-xs": ["12px", { "lineHeight": "1", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-sm text-body-sm antialiased h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-full py-6 px-4 space-y-2 fixed left-0 top-0 h-full w-[280px] rounded-none border-r border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-blue-500 dark:text-blue-400 font-inter text-sm font-medium z-50">
+<div class="flex flex-col items-center mb-8 px-2">
+<img alt="AGA Logo Smiley Face" class="w-16 h-16 rounded-full object-cover mb-4 shadow-sm bg-white p-1" data-alt="A stylized, modern, cheerful smiley face logo design. The logo uses a clean, vector-style aesthetic suitable for a professional yet accessible organization. The color palette incorporates vibrant sky blue and subtle slate grays. The design is simple, recognizable, and exudes warmth and approachability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdMNSZPfUZnU7_Lw2aHlORMbaFWOB8zR_o0ZHJxA6DRAvRNcYsR8OArFNZF560unDXYy--bGAsHfxhmLXyOClzvfa91pi2lukH8im5SeLouUH_eq9W8VDPOOr0X4bVboy3wRaX1lM5zPrPevgihQAN4YhnTmU9LuULT4FbvO_iO_XoJbAKih6ulXeHQDirtAmG2EApfNknz3zHbTbu5zlcJCoSkCYVZOSwNcwntvNvOxBnNIhX2gaQ8ZVjBwBPEpDrEt2LwPWlB3E6"/>
+<h1 class="text-2xl font-black text-blue-600 dark:text-blue-500 text-center">AGA</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400 text-center mt-1">Asociación Guatemalteca por el Autismo</p>
+</div>
+<div class="flex-1 space-y-2">
+<a class="flex items-center space-x-3 px-4 py-3 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-100 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-100 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">description</span>
+<span>Expedientes</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-100 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">event</span>
+<span>Citas</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-100 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Usuarios</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-100 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span>Reportes</span>
+</a>
+</div>
+<div class="mt-auto space-y-2 pt-4 border-t border-slate-200 dark:border-slate-800">
+<a class="flex items-center space-x-3 px-4 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-100 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Help Center</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-2 rounded-md text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:text-slate-900 dark:hover:text-slate-100 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-[280px] h-full overflow-hidden bg-background">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-[280px] h-16 flex justify-between items-center px-8 z-30 bg-white dark:bg-slate-900 text-blue-500 dark:text-blue-400 font-inter antialiased text-sm font-medium docked full-width top-0 z-40 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center flex-1">
+<div class="relative w-64 md:w-96 hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-transparent rounded-full focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none text-slate-600 dark:text-slate-300 transition-all text-sm h-10" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<button class="p-2 rounded-full text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-blue-600 transition-colors cursor-pointer active:opacity-80 transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border border-white dark:border-slate-900"></span>
+</button>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-700 mx-2"></div>
+<button class="px-4 py-2 rounded-full text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-blue-600 transition-colors cursor-pointer active:opacity-80 transition-all font-medium">
+                    Settings
+                </button>
+<div class="h-8 w-8 rounded-full overflow-hidden border-2 border-slate-200 dark:border-slate-700 ml-2 cursor-pointer">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a friendly individual. The person is smiling warmly, looking directly at the camera. The background is a soft, out-of-focus light gray. The lighting is bright and even, creating a clean, modern, and professional aesthetic suitable for a corporate dashboard user avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJ7EELOAjBW5Ev5vLk8oCWRq7qzysANEUqnLI3war9e_VR7Uvabi6cRgCtrV8mL0zx-Tyhf-hnIzuPkDlmgg6UwtWgHbM8sla3t7A2IJNV1IGcIXiFw8yd6zq0e1RZyA4UBmqHaF7J4fQWYVHFbNIJLsuvnoUq5eG3JVdgXnWldJFTKxKaN2qWxFyg6iFZ4PWqdk8prDA0vTniBMaGjkaoCt8ExkDeSoYlvaXdP0eX342dkD-W4e2hJDanDGf_iwU5DmmAGqB2-NKP"/>
+</div>
+</div>
+</header>
+<!-- Page Content Scrollable Area -->
+<main class="flex-1 overflow-y-auto mt-16 p-8 relative">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+<div>
+<h2 class="font-h1 text-h1 text-on-surface mb-1">Tests realizados</h2>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Gestión y visualización del historial de evaluaciones M-CHAT-R/F.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest text-on-surface border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[18px]">table_chart</span>
+                        Exportar Excel
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest text-on-surface border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+                        Exportar PDF
+                    </button>
+<button class="flex items-center gap-2 px-5 py-2 bg-primary text-on-primary rounded-lg hover:bg-surface-tint transition-colors font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        Nuevo Test
+                    </button>
+</div>
+</div>
+<!-- Filters Bar (Bento-style Glassmorphism Card) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 mb-8 shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+<div class="flex items-center gap-2 mb-4 text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+<span>Filtros Avanzados</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Date Range -->
+<div class="flex flex-col gap-2">
+<label class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider">Rango de Fechas</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-outline text-[18px]">calendar_today</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none text-on-surface font-body-sm text-body-sm transition-colors" placeholder="Ene 1, 2024 - Mar 31, 2024" type="text"/>
+</div>
+</div>
+<!-- Risk Level -->
+<div class="flex flex-col gap-2">
+<label class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider">Nivel de Riesgo</label>
+<div class="relative">
+<select class="w-full pl-4 pr-10 py-2 bg-surface border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none text-on-surface font-body-sm text-body-sm appearance-none transition-colors">
+<option value="">Todos los niveles</option>
+<option value="bajo">Riesgo Bajo</option>
+<option value="medio">Riesgo Medio</option>
+<option value="alto">Riesgo Alto</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 transform -translate-y-1/2 text-outline pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Sede -->
+<div class="flex flex-col gap-2">
+<label class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider">Sede</label>
+<div class="relative">
+<select class="w-full pl-4 pr-10 py-2 bg-surface border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none text-on-surface font-body-sm text-body-sm appearance-none transition-colors">
+<option value="">Todas las sedes</option>
+<option value="central">Central (Z10)</option>
+<option value="norte">Norte (Z17)</option>
+<option value="xela">Quetzaltenango</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 transform -translate-y-1/2 text-outline pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Specialist -->
+<div class="flex flex-col gap-2">
+<label class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider">Especialista</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-outline text-[18px]">person_search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none text-on-surface font-body-sm text-body-sm transition-colors" placeholder="Buscar especialista..." type="text"/>
+</div>
+</div>
+</div>
+<div class="mt-5 flex justify-end gap-3 border-t border-outline-variant pt-4">
+<button class="px-4 py-2 text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors">
+                        Limpiar Filtros
+                    </button>
+<button class="px-6 py-2 bg-primary-container text-on-primary-container rounded-lg hover:bg-primary transition-colors font-label-md text-label-md">
+                        Aplicar Filtros
+                    </button>
+</div>
+</div>
+<!-- Main Data Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-4 font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider font-semibold w-16">#</th>
+<th class="px-6 py-4 font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider font-semibold">Paciente</th>
+<th class="px-6 py-4 font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider font-semibold">Fecha</th>
+<th class="px-6 py-4 font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider font-semibold">Edad</th>
+<th class="px-6 py-4 font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider font-semibold">Sede</th>
+<th class="px-6 py-4 font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider font-semibold">Especialista</th>
+<th class="px-6 py-4 font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider font-semibold text-center">Puntaje</th>
+<th class="px-6 py-4 font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider font-semibold">Riesgo</th>
+<th class="px-6 py-4 font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider font-semibold">Seguimiento</th>
+<th class="px-6 py-4 font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider font-semibold text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant">1042</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Mateo García H.</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">M · ID: 9821</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">12 Mar 2024</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">24m</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">Central (Z10)</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">Dra. C. Morales</td>
+<td class="px-6 py-4 font-label-md text-label-md text-on-surface text-center">8/20</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400 border border-red-200 dark:border-red-800">
+                                        Alto
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-orange-600 dark:text-orange-400 font-label-xs text-label-xs">
+<span class="material-symbols-outlined text-[16px]">pending_actions</span>
+                                        Pendiente Cita
+                                    </div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 text-outline hover:text-primary rounded-md hover:bg-surface-container transition-colors" title="Ver Detalle">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="p-1.5 text-outline hover:text-primary rounded-md hover:bg-surface-container transition-colors" title="Descargar Reporte">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant">1041</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Lucía F. Salazar</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">F · ID: 9815</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">10 Mar 2024</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">18m</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">Norte (Z17)</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">Lic. R. Pérez</td>
+<td class="px-6 py-4 font-label-md text-label-md text-on-surface text-center">2/20</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 border border-green-200 dark:border-green-800">
+                                        Bajo
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-green-600 dark:text-green-400 font-label-xs text-label-xs">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                                        Archivado
+                                    </div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 text-outline hover:text-primary rounded-md hover:bg-surface-container transition-colors" title="Ver Detalle">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="p-1.5 text-outline hover:text-primary rounded-md hover:bg-surface-container transition-colors" title="Descargar Reporte">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant">1040</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Diego A. Castro</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">M · ID: 9788</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">09 Mar 2024</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">30m</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">Central (Z10)</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">Dra. C. Morales</td>
+<td class="px-6 py-4 font-label-md text-label-md text-on-surface text-center">5/20</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400 border border-yellow-200 dark:border-yellow-800">
+                                        Medio
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-primary font-label-xs text-label-xs">
+<span class="material-symbols-outlined text-[16px]">event</span>
+                                        Cita Agendada
+                                    </div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 text-outline hover:text-primary rounded-md hover:bg-surface-container transition-colors" title="Ver Detalle">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="p-1.5 text-outline hover:text-primary rounded-md hover:bg-surface-container transition-colors" title="Descargar Reporte">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface-variant">1039</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Sofía Ramírez</span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">F · ID: 9750</span>
+</div>
+</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">05 Mar 2024</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">20m</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">Quetzaltenango</td>
+<td class="px-6 py-4 font-body-sm text-body-sm text-on-surface">Lic. M. Juárez</td>
+<td class="px-6 py-4 font-label-md text-label-md text-on-surface text-center">1/20</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 border border-green-200 dark:border-green-800">
+                                        Bajo
+                                    </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-green-600 dark:text-green-400 font-label-xs text-label-xs">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                                        Archivado
+                                    </div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 text-outline hover:text-primary rounded-md hover:bg-surface-container transition-colors" title="Ver Detalle">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+<button class="p-1.5 text-outline hover:text-primary rounded-md hover:bg-surface-container transition-colors" title="Descargar Reporte">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between px-6 py-4 border-t border-outline-variant bg-surface-container-lowest">
+<div class="flex flex-1 justify-between sm:hidden">
+<button class="relative inline-flex items-center px-4 py-2 border border-outline-variant text-sm font-medium rounded-md text-on-surface bg-surface hover:bg-surface-container">Anterior</button>
+<button class="ml-3 relative inline-flex items-center px-4 py-2 border border-outline-variant text-sm font-medium rounded-md text-on-surface bg-surface hover:bg-surface-container">Siguiente</button>
+</div>
+<div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+<div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                                Mostrando <span class="font-medium text-on-surface">1</span> a <span class="font-medium text-on-surface">10</span> de <span class="font-medium text-on-surface">1,042</span> resultados
+                            </p>
+</div>
+<div>
+<nav aria-label="Pagination" class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px">
+<button class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-outline-variant bg-surface-container-lowest text-sm font-medium text-outline hover:bg-surface-container">
+<span class="sr-only">Anterior</span>
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="relative inline-flex items-center px-4 py-2 border border-outline-variant bg-primary text-sm font-medium text-on-primary">
+                                    1
+                                </button>
+<button class="relative inline-flex items-center px-4 py-2 border border-outline-variant bg-surface-container-lowest text-sm font-medium text-on-surface hover:bg-surface-container">
+                                    2
+                                </button>
+<button class="relative inline-flex items-center px-4 py-2 border border-outline-variant bg-surface-container-lowest text-sm font-medium text-on-surface hover:bg-surface-container">
+                                    3
+                                </button>
+<span class="relative inline-flex items-center px-4 py-2 border border-outline-variant bg-surface-container-lowest text-sm font-medium text-on-surface-variant">
+                                    ...
+                                </span>
+<button class="relative inline-flex items-center px-4 py-2 border border-outline-variant bg-surface-container-lowest text-sm font-medium text-on-surface hover:bg-surface-container">
+                                    105
+                                </button>
+<button class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-outline-variant bg-surface-container-lowest text-sm font-medium text-outline hover:bg-surface-container">
+<span class="sr-only">Siguiente</span>
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</nav>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Padding -->
+<div class="h-12"></div>
+</main>
+</div>
+</body></html>

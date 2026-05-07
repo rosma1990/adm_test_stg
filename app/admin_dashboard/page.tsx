@@ -48,7 +48,9 @@ export default async function AdminDashboardPage() {
 
   // Process data for Donut Chart
   const dist = { high: 0, medium: 0, low: 0 };
+  let totalForChart = 0;
   assessments?.forEach(a => {
+    totalForChart++;
     if (a.risk_level === 'high') dist.high++;
     if (a.risk_level === 'medium') dist.medium++;
     if (a.risk_level === 'low') dist.low++;
@@ -113,12 +115,10 @@ export default async function AdminDashboardPage() {
         {/* KPI 1 */}
         <div className="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_1px_3px_rgba(0,0,0,0.05)] border border-outline-variant flex flex-col justify-between">
           <div className="flex justify-between items-start mb-4">
-            <h3 className="font-label-md text-label-md text-on-surface-variant flex items-center justify-between w-full">
-              Total Tests
-              <div className="p-2 bg-primary-fixed rounded-lg text-primary">
-                <span className="material-symbols-outlined">assignment</span>
-              </div>
-            </h3>
+            <h3 className="font-label-md text-label-md text-on-surface-variant">Total Tests</h3>
+            <div className="p-2 bg-primary-fixed rounded-lg text-primary flex items-center justify-center">
+              <span className="material-symbols-outlined">assignment</span>
+            </div>
           </div>
           <div>
             <div className="font-h1 text-h1 text-on-surface">{totalTests || 0}</div>
@@ -132,12 +132,10 @@ export default async function AdminDashboardPage() {
         {/* KPI 2 */}
         <div className="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_1px_3px_rgba(0,0,0,0.05)] border border-outline-variant flex flex-col justify-between">
           <div className="flex justify-between items-start mb-4">
-            <h3 className="font-label-md text-label-md text-on-surface-variant flex items-center justify-between w-full">
-              Tests este mes
-              <div className="p-2 bg-secondary-fixed rounded-lg text-secondary">
-                <span className="material-symbols-outlined">calendar_today</span>
-              </div>
-            </h3>
+            <h3 className="font-label-md text-label-md text-on-surface-variant">Tests este mes</h3>
+            <div className="p-2 bg-secondary-fixed rounded-lg text-secondary flex items-center justify-center">
+              <span className="material-symbols-outlined">calendar_today</span>
+            </div>
           </div>
           <div>
             <div className="font-h1 text-h1 text-on-surface">{testsThisMonth || 0}</div>
@@ -151,17 +149,15 @@ export default async function AdminDashboardPage() {
         {/* KPI 3 */}
         <div className="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_1px_3px_rgba(0,0,0,0.05)] border border-outline-variant flex flex-col justify-between">
           <div className="flex justify-between items-start mb-4">
-            <h3 className="font-label-md text-label-md text-on-surface-variant flex items-center justify-between w-full">
-              Posibles positivos
-              <div className="p-2 bg-error-container rounded-lg text-error">
-                <span className="material-symbols-outlined">warning</span>
-              </div>
-            </h3>
+            <h3 className="font-label-md text-label-md text-on-surface-variant">Posibles positivos</h3>
+            <div className="p-2 bg-error-container rounded-lg text-error flex items-center justify-center">
+              <span className="material-symbols-outlined">warning</span>
+            </div>
           </div>
           <div>
             <div className="font-h1 text-h1 text-on-surface">{posiblesPositivos || 0}</div>
             <div className="flex items-center mt-2 text-rose-600 font-label-xs text-label-xs">
-              <span className="material-symbols-outlined text-[14px] mr-1">priority_high</span>
+              <span className="material-symbols-outlined text-[14px] mr-1">trending_up</span>
               <span>Requieren atención</span>
             </div>
           </div>
@@ -170,12 +166,10 @@ export default async function AdminDashboardPage() {
         {/* KPI 4 */}
         <div className="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_1px_3px_rgba(0,0,0,0.05)] border border-outline-variant flex flex-col justify-between">
           <div className="flex justify-between items-start mb-4">
-            <h3 className="font-label-md text-label-md text-on-surface-variant flex items-center justify-between w-full">
-              Posibles negativos
-              <div className="p-2 bg-tertiary-fixed rounded-lg text-tertiary">
-                <span className="material-symbols-outlined">check_circle</span>
-              </div>
-            </h3>
+            <h3 className="font-label-md text-label-md text-on-surface-variant">Posibles negativos</h3>
+            <div className="p-2 bg-tertiary-fixed rounded-lg text-tertiary flex items-center justify-center">
+              <span className="material-symbols-outlined">check_circle</span>
+            </div>
           </div>
           <div>
             <div className="font-h1 text-h1 text-on-surface">{posiblesNegativos || 0}</div>
@@ -197,7 +191,7 @@ export default async function AdminDashboardPage() {
               <span className="material-symbols-outlined">more_vert</span>
             </button>
           </div>
-          <div className="flex-1 min-h-[300px] relative">
+          <div className="flex-1 min-h-[300px] flex items-end relative overflow-hidden">
             <BarChart data={barData} />
           </div>
         </div>
@@ -210,32 +204,32 @@ export default async function AdminDashboardPage() {
               <span className="material-symbols-outlined">more_vert</span>
             </button>
           </div>
-          <div className="flex-1 flex flex-col min-h-[250px] relative">
-            <div className="flex-1 min-h-0">
+          <div className="flex-1 flex flex-col items-center justify-center relative min-h-[250px]">
+            <div className="w-full h-full flex items-center justify-center relative">
               <DonutChart data={donutData} />
             </div>
             {/* Legend */}
-            <div className="w-full mt-auto pt-6 space-y-2">
+            <div className="w-full mt-6 space-y-2">
               <div className="flex items-center justify-between text-sm">
                 <div className="flex items-center space-x-2">
                   <div className="w-3 h-3 rounded-full bg-error"></div>
                   <span className="text-on-surface-variant font-body-sm text-body-sm">Alto Riesgo</span>
                 </div>
-                <span className="font-label-md text-label-md">{dist.high}</span>
+                <span className="font-label-md text-label-md">{totalForChart > 0 ? Math.round((dist.high / totalForChart) * 100) : 0}%</span>
               </div>
               <div className="flex items-center justify-between text-sm">
                 <div className="flex items-center space-x-2">
                   <div className="w-3 h-3 rounded-full bg-secondary"></div>
                   <span className="text-on-surface-variant font-body-sm text-body-sm">Riesgo Moderado</span>
                 </div>
-                <span className="font-label-md text-label-md">{dist.medium}</span>
+                <span className="font-label-md text-label-md">{totalForChart > 0 ? Math.round((dist.medium / totalForChart) * 100) : 0}%</span>
               </div>
               <div className="flex items-center justify-between text-sm">
                 <div className="flex items-center space-x-2">
                   <div className="w-3 h-3 rounded-full bg-primary"></div>
                   <span className="text-on-surface-variant font-body-sm text-body-sm">Bajo Riesgo</span>
                 </div>
-                <span className="font-label-md text-label-md">{dist.low}</span>
+                <span className="font-label-md text-label-md">{totalForChart > 0 ? Math.round((dist.low / totalForChart) * 100) : 0}%</span>
               </div>
             </div>
           </div>
@@ -293,7 +287,7 @@ export default async function AdminDashboardPage() {
                         {formatDate(activity.created_at)}
                       </td>
                       <td className="p-4 font-body-sm text-body-sm text-on-surface-variant">
-                        Sede Central {/* MOCKED for now as Sede is not in the schema directly yet */}
+                        Sede Central
                       </td>
                       <td className="p-4">
                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${badgeBg} ${badgeText} font-label-xs text-label-xs`}>
@@ -301,7 +295,7 @@ export default async function AdminDashboardPage() {
                         </span>
                       </td>
                       <td className="p-4">
-                        <span className="inline-flex items-center text-on-surface-variant font-body-sm text-body-sm">
+                        <span className="inline-flex items-center text-slate-600 font-body-sm text-body-sm">
                           <span className={`w-2 h-2 rounded-full ${isComplete ? 'bg-emerald-500' : 'bg-blue-500'} mr-2`}></span> 
                           {isComplete ? 'Completado' : 'En Proceso'}
                         </span>

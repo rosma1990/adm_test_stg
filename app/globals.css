@@ -48,14 +48,14 @@
   --color-background: #f7f9fb;
   --color-on-background: #191c1e;
 
-  --font-inter: 'Inter', sans-serif;
-  --font-h1: 'Inter', sans-serif;
-  --font-h2: 'Inter', sans-serif;
-  --font-h3: 'Inter', sans-serif;
-  --font-body-lg: 'Inter', sans-serif;
-  --font-body-sm: 'Inter', sans-serif;
-  --font-label-md: 'Inter', sans-serif;
-  --font-label-xs: 'Inter', sans-serif;
+  --font-inter: var(--font-inter-next), sans-serif;
+  --font-h1: var(--font-inter-next), sans-serif;
+  --font-h2: var(--font-inter-next), sans-serif;
+  --font-h3: var(--font-inter-next), sans-serif;
+  --font-body-lg: var(--font-inter-next), sans-serif;
+  --font-body-sm: var(--font-inter-next), sans-serif;
+  --font-label-md: var(--font-inter-next), sans-serif;
+  --font-label-xs: var(--font-inter-next), sans-serif;
 
   --spacing-base: 4px;
   --spacing-xs: 0.25rem;
