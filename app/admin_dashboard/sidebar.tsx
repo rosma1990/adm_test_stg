@@ -36,7 +36,7 @@ export default function Sidebar() {
           <span className="material-symbols-outlined">folder</span>
           <span>Expedientes</span>
         </Link>
-        <Link className={getLinkClass('/admin_dashboard/citas')} href="#">
+        <Link className={getLinkClass('/admin_dashboard/citas')} href="/admin_dashboard/citas">
           <span className="material-symbols-outlined">event</span>
           <span>Citas</span>
         </Link>
