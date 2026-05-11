@@ -2,6 +2,7 @@ import React from 'react';
 import { createClient } from '@/lib/utils/supabase/server';
 import { notFound } from 'next/navigation';
 import ExpedienteDetailClient from './ExpedienteDetailClient';
+import { logSecurityEvent } from '@/lib/utils/auditLogger';
 
 export default async function ExpedienteDetailPage({
   params,
@@ -12,6 +13,7 @@ export default async function ExpedienteDetailPage({
   const assessmentId = resolvedParams.id;
   
   const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
 
   // Fetch the assessment, child and parent
   const { data: assessment, error: assessmentError } = await supabase
@@ -62,6 +64,17 @@ export default async function ExpedienteDetailPage({
 
   const answers = answersData || [];
   const questions = questionsData || [];
+
+  if (user) {
+    await logSecurityEvent({
+      userName: user.user_metadata?.full_name || user.email || 'Desconocido',
+      userRole: user.user_metadata?.role || 'Admin',
+      action: 'Acceso a Expediente Sensible',
+      module: 'Expedientes',
+      details: `Visualizó resultados completos del paciente ${assessment.folio_number || assessmentId}`,
+      status: 'Éxito'
+    });
+  }
 
   return (
     <ExpedienteDetailClient 

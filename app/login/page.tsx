@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { createClient } from '@/lib/utils/supabase/client';
 import { useRouter } from 'next/navigation';
+import { logAuthEvent } from './actions';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -23,7 +24,11 @@ export default function LoginPage() {
           redirectTo: `${window.location.origin}/auth/callback`,
         },
       });
-      if (error) throw error;
+      if (error) {
+        await logAuthEvent('Google Auth', 'Fallido', error.message);
+        throw error;
+      }
+      await logAuthEvent('Google Auth', 'Éxito');
     } catch (err: any) {
       setErrorMsg(err.message || 'Error al iniciar sesión con Google');
     } finally {
@@ -40,7 +45,11 @@ export default function LoginPage() {
         email,
         password,
       });
-      if (error) throw error;
+      if (error) {
+        await logAuthEvent(email, 'Fallido', error.message);
+        throw error;
+      }
+      await logAuthEvent(email, 'Éxito');
       router.push('/admin_dashboard');
     } catch (err: any) {
       setErrorMsg('Credenciales inválidas o error en el inicio de sesión');

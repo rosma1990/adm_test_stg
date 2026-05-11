@@ -2,6 +2,7 @@ import React from 'react';
 import { createClient } from '@/lib/utils/supabase/server';
 import { notFound } from 'next/navigation';
 import CitaDetailClient from './CitaDetailClient';
+import { logSecurityEvent } from '@/lib/utils/auditLogger';
 
 export default async function AppointmentDetailPage({
   params,
@@ -12,6 +13,7 @@ export default async function AppointmentDetailPage({
   const appointmentId = resolvedParams.id;
   
   const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
 
   const { data: appointment, error } = await supabase
     .from('appointments')
@@ -48,6 +50,18 @@ export default async function AppointmentDetailPage({
   if (error || !appointment) {
     console.error("Error fetching appointment details:", error);
     notFound();
+  }
+
+  if (user) {
+    const childName = appointment.assessments?.children?.nombre || 'Desconocido';
+    await logSecurityEvent({
+      userName: user.user_metadata?.full_name || user.email || 'Desconocido',
+      userRole: user.user_metadata?.role || 'Admin',
+      action: 'Acceso a Detalle de Cita',
+      module: 'Citas',
+      details: `Visualizó detalles de cita para paciente ${childName}`,
+      status: 'Éxito'
+    });
   }
 
   return <CitaDetailClient appointment={appointment} />;

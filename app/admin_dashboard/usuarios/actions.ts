@@ -1,7 +1,21 @@
 'use server';
 
 import { createAdminClient } from '@/lib/utils/supabase/admin';
+import { createClient } from '@/lib/utils/supabase/server';
 import { revalidatePath } from 'next/cache';
+import { logSecurityEvent } from '@/lib/utils/auditLogger';
+
+async function getAdminUser() {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (user) {
+    return {
+      userName: user.user_metadata?.full_name || user.email,
+      userRole: user.user_metadata?.role || 'Admin',
+    };
+  }
+  return { userName: 'Desconocido', userRole: 'Desconocido' };
+}
 
 export async function createUser(formData: FormData) {
   const adminAuthClient = createAdminClient().auth.admin;
@@ -27,8 +41,25 @@ export async function createUser(formData: FormData) {
 
     if (error) {
       console.error('Error creating user via admin API:', error);
+      const admin = await getAdminUser();
+      await logSecurityEvent({
+        ...admin,
+        action: 'Creación de Usuario',
+        module: 'Gestión de Personal',
+        details: `Intento fallido al crear usuario "${rawData.full_name}"`,
+        status: 'Fallido'
+      });
       return { success: false, error: error.message };
     }
+
+    const admin = await getAdminUser();
+    await logSecurityEvent({
+      ...admin,
+      action: 'Creación de Usuario',
+      module: 'Gestión de Personal',
+      details: `Creó un nuevo perfil para "${rawData.full_name}"`,
+      status: 'Éxito'
+    });
 
     revalidatePath('/admin_dashboard/usuarios');
     return { success: true, data: data.user };
@@ -78,8 +109,25 @@ export async function updateUser(userId: string, formData: FormData) {
 
     if (error) {
       console.error('Error updating user via admin API:', error);
+      const admin = await getAdminUser();
+      await logSecurityEvent({
+        ...admin,
+        action: 'Modificación de Usuario',
+        module: 'Gestión de Personal',
+        details: `Fallo al actualizar el perfil de "${currentUser.user.user_metadata?.full_name || userId}"`,
+        status: 'Fallido'
+      });
       return { success: false, error: error.message };
     }
+
+    const admin = await getAdminUser();
+    await logSecurityEvent({
+      ...admin,
+      action: 'Modificación de Usuario',
+      module: 'Gestión de Personal',
+      details: `Actualizó el perfil de "${currentUser.user.user_metadata?.full_name || userId}"`,
+      status: 'Éxito'
+    });
 
     revalidatePath('/admin_dashboard/usuarios');
     return { success: true, data: data.user };
@@ -117,8 +165,25 @@ export async function toggleUserStatus(userId: string, currentStatus: string) {
     const { data, error } = await adminAuthClient.updateUserById(userId, updates);
 
     if (error) {
+      const admin = await getAdminUser();
+      await logSecurityEvent({
+        ...admin,
+        action: 'Modificación de Estado',
+        module: 'Gestión de Personal',
+        details: `Fallo al cambiar el estado a ${newStatus} para "${currentUser.user.user_metadata?.full_name || userId}"`,
+        status: 'Fallido'
+      });
       return { success: false, error: error.message };
     }
+
+    const admin = await getAdminUser();
+    await logSecurityEvent({
+      ...admin,
+      action: 'Modificación de Estado',
+      module: 'Gestión de Personal',
+      details: `Actualizó el estado a ${newStatus} para "${currentUser.user.user_metadata?.full_name || userId}"`,
+      status: 'Éxito'
+    });
 
     revalidatePath('/admin_dashboard/usuarios');
     return { success: true, data: data.user };
