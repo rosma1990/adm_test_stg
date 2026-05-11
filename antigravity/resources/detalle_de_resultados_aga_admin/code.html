@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AGA Admin - Resultados del Test M-CHAT-R/F</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#005ea1",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary-fixed-variant": "#5c2e8f",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-fixed-variant": "#00497e",
+                        "primary-container": "#2b78bf",
+                        "on-secondary-container": "#542687",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f7f9fb",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "secondary-container": "#c696fd",
+                        "on-surface": "#191c1e",
+                        "surface": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#2b0053",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "primary-fixed": "#d2e4ff",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-container": "#fdfcff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#001c37",
+                        "outline-variant": "#c1c7d2",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "on-background": "#191c1e",
+                        "inverse-surface": "#2d3133",
+                        "inverse-on-surface": "#eff1f3",
+                        "inverse-primary": "#a0caff",
+                        "surface-dim": "#d8dadc",
+                        "on-primary-container": "#fdfcff",
+                        "secondary": "#7548a9",
+                        "error-container": "#ffdad6",
+                        "background": "#f7f9fb",
+                        "tertiary-container": "#66768d",
+                        "secondary-fixed": "#efdbff",
+                        "tertiary": "#4d5d73",
+                        "primary-fixed-dim": "#a0caff",
+                        "surface-tint": "#0061a5",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#dbb8ff",
+                        "tertiary-fixed": "#d3e4fe",
+                        "outline": "#717782",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-surface-variant": "#414751"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "0.25rem",
+                        "md": "1rem",
+                        "base": "4px",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "container-max": "1440px",
+                        "gutter": "1rem",
+                        "sm": "0.5rem"
+                    },
+                    "fontFamily": {
+                        "h2": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-xs": ["Inter"],
+                        "label-md": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "h3": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-xs": ["12px", {"lineHeight": "1", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1", "fontWeight": "500"}],
+                        "h1": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; }
+    </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[280px] rounded-none border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-col h-full py-6 px-4 space-y-2 z-50">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center overflow-hidden">
+<img alt="AGA Logo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uiW2mqxAzI_WTjsvHtuRaLc51L-Xcyx55py-gQ973fA73ob92DAqx8j3QLshQZSPDImimLPpQr6-XCPphZtoWPjEBb-GXknSJwlf1mR2F0Rhl4AKzGUVP2zANfYK22_hCPg_Dkv_qkRmBmTxeTYp-KQY7bl83jtH9HE_hlGUIEWhn67NfMhI-W9FGo8UTQN6Jyu_MFQai1Gyfoc5NVRTkaRHV46HdM_1I2uaoa0hRt5ua_3jJXXwiDRViix0vd0BSNrIaugdDlmlIY"/>
+</div>
+<div>
+<h1 class="text-2xl font-black text-blue-600 dark:text-blue-500 leading-tight">AGA</h1>
+<p class="text-[10px] text-slate-500 font-medium uppercase tracking-wider">Admin Dashboard</p>
+</div>
+</div>
+<div class="space-y-1 flex-grow">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:text-slate-900 transition-all font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 rounded-md font-semibold font-inter text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+                Tests
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:text-slate-900 transition-all font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+                Appointments
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:text-slate-900 transition-all font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                Users
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:text-slate-900 transition-all font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+                Sedes
+            </a>
+</div>
+<div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:text-slate-900 transition-all font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                Help Center
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:text-slate-900 transition-all font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 left-[280px] h-16 flex justify-between items-center px-8 z-30 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-500" data-icon="menu_open">menu_open</span>
+</button>
+<div class="relative">
+<span class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="search">search</span>
+</span>
+<input class="pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary w-64 transition-all" placeholder="Search patient or test..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-primary transition-colors" data-icon="notifications">notifications</span>
+<div class="w-2 h-2 bg-error rounded-full -mt-4 -ml-4"></div>
+</div>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-800"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-sm font-semibold text-on-surface">Dr. Admin</p>
+<p class="text-xs text-slate-500">Administrator</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden ring-2 ring-white shadow-sm">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl441sbAaURt1RB_ivF44vL1Phd8GbZ7cINGmylev6LuQpWdddjAxADWWD2nYr1fD8yEnYtA60-1equqtqPg19Y7JFL0P0bUrme0R6Kgm_ZAGxeQ8PfndTA5fQjx9nopno-XCKAr-bJAJt0Y9-k74LYXzgpGnJ85YS0uywQ-ljU8h-B3-wowLpcT2vwyrMz5-9mK7NzZ7z_dA4znrnehIW19B6hnfjS5N74uOCbhIoXxwPVgq79tFSq6NjH9V1NqSiFnzCn1FvJzcc"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[280px] pt-16 min-h-screen p-8 bg-[#F8FAFC]">
+<div class="max-w-container-max mx-auto space-y-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center w-10 h-10 rounded-xl bg-white shadow-sm border border-slate-200 hover:bg-slate-50 text-slate-600 transition-all">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div>
+<nav aria-label="Breadcrumb" class="flex mb-1">
+<ol class="inline-flex items-center space-x-1 text-xs text-slate-400 font-medium uppercase tracking-wider">
+<li>Tests</li>
+<li><span class="material-symbols-outlined text-[12px] mx-1" data-icon="chevron_right">chevron_right</span></li>
+<li class="text-primary">M-CHAT-R/F Results</li>
+</ol>
+</nav>
+<h2 class="font-h1 text-h2 text-on-surface">Resultados del Test M-CHAT-R/F</h2>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center px-4 py-2 bg-white border border-slate-200 text-slate-700 text-sm font-medium rounded-xl hover:bg-slate-50 transition-all shadow-sm">
+<span class="material-symbols-outlined mr-2 text-[20px]" data-icon="share">share</span>
+                        Compartir
+                    </button>
+<button class="inline-flex items-center px-4 py-2 bg-primary text-white text-sm font-medium rounded-xl hover:bg-primary/90 transition-all shadow-md">
+<span class="material-symbols-outlined mr-2 text-[20px]" data-icon="picture_as_pdf">picture_as_pdf</span>
+                        Descargar PDF
+                    </button>
+</div>
+</div>
+<!-- Bento Grid - Personal Info & Summary -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Child & Parent Info Card -->
+<div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Child Data -->
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-blue-50/50 rounded-bl-full -mr-12 -mt-12 transition-all group-hover:scale-110"></div>
+<div class="flex items-center gap-3 mb-6 relative">
+<div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="child_care">child_care</span>
+</div>
+<h3 class="font-h3 text-h3">Datos del Niño/a</h3>
+</div>
+<div class="space-y-4 relative">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-xs font-semibold text-slate-400 uppercase tracking-tight mb-1">Nombre Completo</p>
+<p class="text-sm font-medium text-on-surface">Mateo González</p>
+</div>
+<div>
+<p class="text-xs font-semibold text-slate-400 uppercase tracking-tight mb-1">Edad</p>
+<p class="text-sm font-medium text-on-surface">24 Meses</p>
+</div>
+<div>
+<p class="text-xs font-semibold text-slate-400 uppercase tracking-tight mb-1">Género</p>
+<p class="text-sm font-medium text-on-surface">Masculino</p>
+</div>
+<div>
+<p class="text-xs font-semibold text-slate-400 uppercase tracking-tight mb-1">Fecha de Nacimiento</p>
+<p class="text-sm font-medium text-on-surface">15 Sep, 2021</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Parent Data -->
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-slate-50/50 rounded-bl-full -mr-12 -mt-12 transition-all group-hover:scale-110"></div>
+<div class="flex items-center gap-3 mb-6 relative">
+<div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="family_history">family_history</span>
+</div>
+<h3 class="font-h3 text-h3">Padre o Tutor</h3>
+</div>
+<div class="space-y-4 relative">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-xs font-semibold text-slate-400 uppercase tracking-tight mb-1">Nombre</p>
+<p class="text-sm font-medium text-on-surface">Roberto González</p>
+</div>
+<div>
+<p class="text-xs font-semibold text-slate-400 uppercase tracking-tight mb-1">Teléfono</p>
+<p class="text-sm font-medium text-on-surface">+502 5555-0192</p>
+</div>
+<div>
+<p class="text-xs font-semibold text-slate-400 uppercase tracking-tight mb-1">DPI</p>
+<p class="text-sm font-medium text-on-surface">1234 56789 0101</p>
+</div>
+<div>
+<p class="text-xs font-semibold text-slate-400 uppercase tracking-tight mb-1">Email</p>
+<p class="text-sm font-medium text-on-surface">r.gonzalez@email.com</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Test Summary Card -->
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-h3 text-h3">Resumen de Test</h3>
+<span class="inline-flex items-center px-3 py-1 bg-red-100 text-red-700 text-xs font-bold rounded-full border border-red-200">
+<span class="w-1.5 h-1.5 bg-red-600 rounded-full mr-1.5"></span>
+                            ALTO RIESGO
+                        </span>
+</div>
+<div class="space-y-6">
+<div class="flex items-center justify-between py-3 border-b border-slate-100">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400" data-icon="event">event</span>
+<span class="text-sm text-slate-500">Fecha Realizado</span>
+</div>
+<span class="text-sm font-semibold text-on-surface">24 Oct, 2023</span>
+</div>
+<div class="flex items-center justify-between py-3 border-b border-slate-100">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400" data-icon="analytics">analytics</span>
+<span class="text-sm text-slate-500">Puntaje Total</span>
+</div>
+<span class="text-lg font-bold text-primary">12/20</span>
+</div>
+<div class="bg-slate-50 rounded-lg p-4">
+<p class="text-xs text-slate-500 italic mb-2">Interpretación:</p>
+<p class="text-sm text-slate-600 leading-relaxed">
+                                Un puntaje superior a 8 indica la necesidad inmediata de una evaluación clínica exhaustiva por un profesional especializado.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Question Results -->
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-200 bg-slate-50/30 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="checklist">checklist</span>
+<h3 class="font-h3 text-body-lg font-bold">Desglose de Respuestas (20 Preguntas)</h3>
+</div>
+<div class="text-xs text-slate-400 font-medium">MOSTRANDO 20 DE 20 ITEMS</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-[11px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100">
+<th class="px-6 py-4 font-semibold">Pregunta</th>
+<th class="px-6 py-4 font-semibold text-center">Respuesta</th>
+<th class="px-6 py-4 font-semibold text-center w-48">Estado de Riesgo</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-medium text-slate-800">1. ¿Se interesa por otros niños?</p>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-sm font-semibold text-slate-600">No</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-center px-3 py-1 bg-red-50 text-red-600 rounded-full text-xs font-bold gap-1 border border-red-100">
+<span class="material-symbols-outlined text-[16px]" data-icon="warning" data-weight="fill">warning</span>
+                                        Riesgo Detectado
+                                    </div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-medium text-slate-800">2. ¿Usa su dedo índice para señalar algo?</p>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-sm font-semibold text-slate-600">No</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-center px-3 py-1 bg-red-50 text-red-600 rounded-full text-xs font-bold gap-1 border border-red-100">
+<span class="material-symbols-outlined text-[16px]" data-icon="warning" data-weight="fill">warning</span>
+                                        Riesgo Detectado
+                                    </div>
+</td>
+</tr>
+<!-- Row 3 (Neutral/Safe) -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-medium text-slate-800">3. ¿Alguna vez se ha preguntado si el niño/a es sordo?</p>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-sm font-semibold text-slate-600">No</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-center px-3 py-1 bg-emerald-50 text-emerald-600 rounded-full text-xs font-bold gap-1 border border-emerald-100">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+                                        Sin Riesgo
+                                    </div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-medium text-slate-800">4. ¿Juega a "hacer como si"? (ej. darle de comer a un muñeco)</p>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-sm font-semibold text-slate-600">No</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-center px-3 py-1 bg-red-50 text-red-600 rounded-full text-xs font-bold gap-1 border border-red-100">
+<span class="material-symbols-outlined text-[16px]" data-icon="warning" data-weight="fill">warning</span>
+                                        Riesgo Detectado
+                                    </div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-medium text-slate-800">5. ¿Le trae objetos para enseñárselos?</p>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-sm font-semibold text-slate-600">No</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-center px-3 py-1 bg-red-50 text-red-600 rounded-full text-xs font-bold gap-1 border border-red-100">
+<span class="material-symbols-outlined text-[16px]" data-icon="warning" data-weight="fill">warning</span>
+                                        Riesgo Detectado
+                                    </div>
+</td>
+</tr>
+<!-- More rows placeholder logic to represent full test -->
+<tr class="bg-slate-50/20">
+<td class="px-6 py-3 text-center" colspan="3">
+<p class="text-xs text-slate-400 font-medium">Desplácese para ver las 15 preguntas restantes...</p>
+</td>
+</tr>
+<!-- Row 20 Final -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-medium text-slate-800">20. ¿El niño/a camina?</p>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="text-sm font-semibold text-slate-600">Sí</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center justify-center px-3 py-1 bg-emerald-50 text-emerald-600 rounded-full text-xs font-bold gap-1 border border-emerald-100">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+                                        Sin Riesgo
+                                    </div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-6 bg-slate-50 border-t border-slate-200">
+<h4 class="text-sm font-bold text-slate-700 mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="history_edu">history_edu</span>
+                        Observaciones del Especialista
+                    </h4>
+<div class="p-4 bg-white border border-slate-200 rounded-lg text-sm text-slate-600 leading-relaxed shadow-inner">
+                        El paciente muestra falta de contacto visual sostenido y nulo interés por juegos sociales durante la observación inicial. Se recomienda agendar una cita presencial para aplicar la entrevista de seguimiento M-CHAT-R/F y validar los ítems de riesgo reportados por los padres. 
+                    </div>
+</div>
+</section>
+</div>
+</main>
+<!-- FAB for Quick Actions -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40 group">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span class="absolute right-full mr-4 px-3 py-1 bg-on-surface text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 whitespace-nowrap transition-opacity">Nueva Evaluación</span>
+</button>
+</body></html>

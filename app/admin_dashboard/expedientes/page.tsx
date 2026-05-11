@@ -274,9 +274,13 @@ export default async function ExpedientesPage({
                       {getStatusContent(status)}
                     </td>
                     <td className="px-6 py-4 text-right space-x-2">
-                      <button className="p-1.5 text-slate-400 hover:text-primary rounded-md hover:bg-slate-100 transition-colors" title="Ver Detalle">
+                      <Link 
+                        href={`/admin_dashboard/expedientes/${assessment.id}`}
+                        className="inline-block p-1.5 text-slate-400 hover:text-primary rounded-md hover:bg-slate-100 transition-colors" 
+                        title="Ver Detalle"
+                      >
                         <span className="material-symbols-outlined text-[20px]">visibility</span>
-                      </button>
+                      </Link>
                       <button className="p-1.5 text-slate-400 hover:text-primary rounded-md hover:bg-slate-100 transition-colors" title="Descargar Reporte">
                         <span className="material-symbols-outlined text-[20px]">download</span>
                       </button>

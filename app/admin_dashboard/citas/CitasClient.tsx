@@ -306,7 +306,11 @@ export default function CitasClient({
                     else if (appt.status === 'cancelled') bgClass = "bg-red-100 border-red-200 text-red-800 opacity-70";
                     
                     return (
-                      <div key={i} className={`p-1.5 rounded-lg border text-[11px] font-semibold cursor-pointer hover:shadow-md transition-shadow ${bgClass}`}>
+                      <div 
+                        key={i} 
+                        onClick={() => router.push(`/admin_dashboard/citas/${appt.id}`)}
+                        className={`p-1.5 rounded-lg border text-[11px] font-semibold cursor-pointer hover:shadow-md transition-shadow ${bgClass}`}
+                      >
                         <div className="flex justify-between items-center">
                           <span className="truncate mr-1">{time} - {name.split(' ')[0]}</span>
                           <span className="material-symbols-outlined text-[14px] opacity-70 hover:opacity-100 transition-opacity">visibility</span>
@@ -362,7 +366,11 @@ export default function CitasClient({
                         {appt.notes || '-'}
                       </td>
                       <td className="px-6 py-4 text-right space-x-2">
-                        <button className="p-1.5 text-slate-400 hover:text-blue-600 rounded-md hover:bg-slate-100 transition-colors" title="Ver Detalle">
+                        <button 
+                          onClick={() => router.push(`/admin_dashboard/citas/${appt.id}`)}
+                          className="p-1.5 text-slate-400 hover:text-blue-600 rounded-md hover:bg-slate-100 transition-colors" 
+                          title="Ver Detalle"
+                        >
                           <span className="material-symbols-outlined text-[20px]">visibility</span>
                         </button>
                         <button className="p-1.5 text-slate-400 hover:text-blue-600 rounded-md hover:bg-slate-100 transition-colors" title="Editar">

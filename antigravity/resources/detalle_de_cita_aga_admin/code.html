@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detalle de Cita - AGA Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-highest": "#e0e3e5",
+                      "on-error-container": "#93000a",
+                      "on-surface-variant": "#414751",
+                      "secondary-fixed-dim": "#dbb8ff",
+                      "tertiary-container": "#66768d",
+                      "tertiary-fixed-dim": "#b7c8e1",
+                      "surface-tint": "#0061a5",
+                      "secondary": "#7548a9",
+                      "on-tertiary-fixed-variant": "#38485d",
+                      "on-tertiary": "#ffffff",
+                      "background": "#f7f9fb",
+                      "primary-fixed-dim": "#a0caff",
+                      "error-container": "#ffdad6",
+                      "on-background": "#191c1e",
+                      "primary-fixed": "#d2e4ff",
+                      "on-secondary-fixed": "#2b0053",
+                      "surface": "#f7f9fb",
+                      "on-tertiary-fixed": "#0b1c30",
+                      "on-surface": "#191c1e",
+                      "on-primary": "#ffffff",
+                      "inverse-on-surface": "#eff1f3",
+                      "outline-variant": "#c1c7d2",
+                      "primary": "#005ea1",
+                      "surface-container": "#eceef0",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-surface": "#2d3133",
+                      "inverse-primary": "#a0caff",
+                      "secondary-container": "#c696fd",
+                      "primary-container": "#2b78bf",
+                      "outline": "#717782",
+                      "on-secondary-fixed-variant": "#5c2e8f",
+                      "on-primary-fixed-variant": "#00497e",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed": "#d3e4fe",
+                      "tertiary": "#4d5d73",
+                      "on-tertiary-container": "#fdfcff",
+                      "on-error": "#ffffff",
+                      "surface-container-high": "#e6e8ea",
+                      "surface-variant": "#e0e3e5",
+                      "on-primary-container": "#fdfcff",
+                      "surface-bright": "#f7f9fb",
+                      "on-secondary-container": "#542687",
+                      "on-primary-fixed": "#001c37",
+                      "surface-container-low": "#f2f4f6",
+                      "secondary-fixed": "#efdbff",
+                      "on-secondary": "#ffffff",
+                      "surface-dim": "#d8dadc"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "xs": "0.25rem",
+                      "xl": "2rem",
+                      "sm": "0.5rem",
+                      "lg": "1.5rem",
+                      "container-max": "1440px",
+                      "md": "1rem",
+                      "gutter": "1rem"
+              },
+              "fontFamily": {
+                      "h2": ["Inter"],
+                      "label-md": ["Inter"],
+                      "h1": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-xs": ["Inter"],
+                      "h3": ["Inter"]
+              },
+              "fontSize": {
+                      "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "1", "fontWeight": "500"}],
+                      "h1": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-xs": ["12px", {"lineHeight": "1", "fontWeight": "600"}],
+                      "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background font-body-sm text-on-surface overflow-x-hidden">
+<!-- SideNavBar Component -->
+<aside class="fixed left-0 top-0 h-screen w-[280px] border-r border-slate-200 bg-slate-50 dark:bg-slate-950 flex flex-col h-full p-4 gap-2 z-50">
+<div class="mb-8 px-2 py-4">
+<h1 class="text-xl font-bold text-slate-900 dark:text-white">AGA Admin</h1>
+<p class="text-xs text-slate-500 font-medium tracking-tight">Gestión Institucional</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-sans text-sm font-medium tracking-tight">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-sans text-sm font-medium tracking-tight">Expedientes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-white text-blue-600 shadow-sm border border-slate-200 font-semibold rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+<span class="font-sans text-sm font-semibold tracking-tight">Citas</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+<span class="font-sans text-sm font-medium tracking-tight">Personal</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-sans text-sm font-medium tracking-tight">Reportes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-sans text-sm font-medium tracking-tight">Configuración</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-white/50 rounded-xl border border-slate-100">
+<div class="flex items-center gap-3">
+<img alt="User Profile" class="w-10 h-10 rounded-full" data-alt="A professional headshot of a Hispanic male administrator in a brightly lit, clean office environment. He is smiling warmly, wearing a crisp white dress shirt, embodying trust and professionalism. The background is softly blurred with subtle hints of medical or educational office equipment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmE6YCnjZTCNut67lQZin7RtUcdo7V25vxo6QtIHGVTsanVa0uzilY91ftCCS9E3Vqy7yislr0GJcXc0SejnpLhiHGDK60bK9bVtGZWPc2Y-PZ4rNW62_vISX6BGnEnG42Czcsu7J6nXIkVpyeA2bP9O3e7MnZsAEyaXU6JcvNsGiOVxCugZ6jQk-i-U-PHCm0D_o351Jw2DOj_GzUjSbLDWuK_dBtGSl6-FZrziN1FUIkrA-nxKGdmzUTflQwrdOuMcW--DKGNjHZ"/>
+<div class="overflow-hidden">
+<p class="text-sm font-bold truncate">Admin Central</p>
+<p class="text-xs text-slate-500 truncate">Sede Guatemala</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="ml-[280px] min-h-screen">
+<!-- TopAppBar Component -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-16 bg-white/80 backdrop-blur-md border-b border-slate-200 shadow-sm z-40 flex items-center justify-between px-8">
+<div class="flex items-center flex-1">
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full bg-slate-50 border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/20" placeholder="Buscar expedientes, citas o personal..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-slate-50 rounded-full p-2 text-slate-600 transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:bg-slate-50 rounded-full p-2 text-slate-600 transition-all">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-px bg-slate-200 mx-2"></div>
+<button class="hover:bg-slate-50 rounded-full p-1 text-slate-600 transition-all">
+<span class="material-symbols-outlined text-3xl">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="pt-24 pb-12 px-8 max-w-container-max mx-auto">
+<!-- Breadcrumbs & Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+<div>
+<nav class="flex items-center gap-2 text-slate-500 mb-2">
+<span class="text-label-xs font-label-xs">Citas</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-label-xs font-label-xs text-primary font-bold">Detalle de Cita #1042</span>
+</nav>
+<h2 class="font-h1 text-h1 text-slate-900 tracking-tight">Detalle de Cita</h2>
+</div>
+<button class="flex items-center gap-2 bg-white border border-outline-variant px-4 py-2 rounded-xl text-primary font-label-md hover:bg-slate-50 transition-colors shadow-sm">
+<span class="material-symbols-outlined">arrow_back</span>
+                    Volver
+                </button>
+</div>
+<!-- Bento Grid Layout for Details -->
+<div class="grid grid-cols-12 gap-lg">
+<!-- Left Column: Patient and Caregiver -->
+<div class="col-span-12 lg:col-span-8 space-y-lg">
+<!-- Child Info Section -->
+<section class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant">
+<div class="flex items-start justify-between mb-6">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">child_care</span>
+</div>
+<div>
+<h3 class="font-h2 text-h2 text-slate-900">Mateo González</h3>
+<p class="text-slate-500 font-body-sm">Expediente: #AGA-2023-982</p>
+</div>
+</div>
+<span class="px-4 py-1.5 rounded-full bg-error-container text-on-error-container text-label-xs font-bold border border-error/20 uppercase tracking-wider">
+                                RIESGO ALTO
+                            </span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-slate-100">
+<div class="space-y-1">
+<p class="text-label-xs text-slate-400 uppercase tracking-tight">Edad</p>
+<p class="font-label-md text-slate-700">24 meses</p>
+</div>
+<div class="space-y-1">
+<p class="text-label-xs text-slate-400 uppercase tracking-tight">Sexo</p>
+<p class="font-label-md text-slate-700">Masculino</p>
+</div>
+<div class="space-y-1">
+<p class="text-label-xs text-slate-400 uppercase tracking-tight">Fecha de Nacimiento</p>
+<p class="font-label-md text-slate-700">12 Octubre, 2021</p>
+</div>
+</div>
+</section>
+<!-- Caregiver and Specialist Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Caregiver Info -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">family_history</span>
+<h4 class="font-h3 text-h3">Datos del Cuidador</h4>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500 text-sm">person</span>
+</div>
+<div>
+<p class="text-label-xs text-slate-400">Nombre</p>
+<p class="font-label-md">Laura González</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500 text-sm">phone</span>
+</div>
+<div>
+<p class="text-label-xs text-slate-400">Teléfono</p>
+<p class="font-label-md">555-0192</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500 text-sm">mail</span>
+</div>
+<div>
+<p class="text-label-xs text-slate-400">Email</p>
+<p class="font-label-md">laura.gonzalez@email.com</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Appointment Status -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">calendar_month</span>
+<h4 class="font-h3 text-h3">Asignación</h4>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+<span class="text-label-xs text-slate-500">Estado</span>
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-label-xs rounded-full font-bold">PENDIENTE</span>
+</div>
+<div class="space-y-2">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400">schedule</span>
+<p class="font-label-md">10/28/2023, 10:00 AM</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400">medical_services</span>
+<p class="font-label-md">Dra. C. Morales</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Internal Notes -->
+<section class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">notes</span>
+<h4 class="font-h3 text-h3">Notas Internas</h4>
+</div>
+<button class="text-primary text-label-xs font-bold hover:underline">Editar nota</button>
+</div>
+<textarea class="w-full h-32 p-4 rounded-xl border-slate-200 bg-slate-50 text-slate-700 font-body-sm focus:ring-primary focus:border-primary resize-none" placeholder="Agregar observaciones...">Prioridad de evaluación motora sugerida en pre-diagnóstico.</textarea>
+</section>
+</div>
+<!-- Right Column: Results and Actions -->
+<div class="col-span-12 lg:col-span-4 space-y-lg">
+<!-- Test Results Glassmorphism/Detailed Card -->
+<section class="bg-primary text-on-primary p-lg rounded-xl shadow-xl relative overflow-hidden">
+<!-- Decorative Circle -->
+<div class="absolute -right-12 -top-12 w-32 h-32 bg-white/10 rounded-full"></div>
+<h4 class="font-h3 text-h3 mb-6 flex items-center gap-2 relative z-10">
+<span class="material-symbols-outlined">analytics</span>
+                            Resultados del Test
+                        </h4>
+<div class="flex flex-col items-center mb-8 relative z-10">
+<div class="relative w-32 h-32 flex items-center justify-center mb-4">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-white/20" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-white" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="36.4" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-3xl font-bold">18/20</span>
+<span class="text-[10px] uppercase opacity-80">Puntaje Total</span>
+</div>
+</div>
+</div>
+<div class="bg-white/10 backdrop-blur-sm p-4 rounded-lg border border-white/20 relative z-10">
+<p class="text-label-xs uppercase opacity-80 mb-1">Interpretación de Riesgo</p>
+<p class="font-body-sm font-medium">El puntaje actual indica una alta probabilidad de espectro autista. Se requiere evaluación clínica inmediata por especialista.</p>
+</div>
+<div class="mt-6 flex justify-between items-center text-label-xs opacity-80 relative z-10">
+<span>Última Actualización</span>
+<span>Hoy, 08:45 AM</span>
+</div>
+</section>
+<!-- Quick Actions Card -->
+<section class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant">
+<h4 class="font-h3 text-h3 mb-6">Acciones</h4>
+<div class="flex flex-col gap-3">
+<button class="w-full py-3 bg-primary text-on-primary rounded-xl font-bold text-label-md hover:bg-primary/90 transition-all flex items-center justify-center gap-2 shadow-md">
+<span class="material-symbols-outlined text-lg">save</span>
+                                Guardar cambios
+                            </button>
+<button class="w-full py-3 bg-white border-2 border-primary text-primary rounded-xl font-bold text-label-md hover:bg-primary/5 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">event_repeat</span>
+                                Reagendar
+                            </button>
+<div class="h-px bg-slate-100 my-2"></div>
+<button class="w-full py-3 bg-transparent text-error font-bold text-label-md hover:bg-error/5 rounded-xl transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">cancel</span>
+                                Cancelar cita
+                            </button>
+</div>
+</section>
+<!-- Activity History Placeholder -->
+<section class="bg-slate-50 p-lg rounded-xl border border-dashed border-slate-300">
+<h4 class="text-label-xs font-bold text-slate-500 uppercase mb-4">Historial de Cambios</h4>
+<div class="space-y-4">
+<div class="flex gap-3">
+<div class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0"></div>
+<div>
+<p class="text-label-xs font-bold">Cita Creada</p>
+<p class="text-[11px] text-slate-400">10/20/2023 - Sistema</p>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="w-1.5 h-1.5 rounded-full bg-slate-300 mt-1.5 shrink-0"></div>
+<div>
+<p class="text-label-xs font-bold text-slate-400">Notas Actualizadas</p>
+<p class="text-[11px] text-slate-400">10/22/2023 - Dra. Morales</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB - suppressed according to rules for Details screens -->
+</body></html>
