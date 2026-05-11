@@ -266,7 +266,12 @@ export default function ExpedienteDetailClient({
                     </td>
                     <td className="px-6 py-4 text-center">
                       <span className="text-sm font-semibold text-slate-600">
-                        {res.answer === 'yes' || res.answer === true ? 'Sí' : res.answer === 'no' || res.answer === false ? 'No' : 'No respondida'}
+                        {
+                          res.answer === null || res.answer === undefined ? 'No respondida' :
+                          (res.answer === 'yes' || res.answer === true || String(res.answer).toLowerCase() === 'si' || String(res.answer).toLowerCase() === 'sí') ? 'Sí' : 
+                          (res.answer === 'no' || res.answer === false || String(res.answer).toLowerCase() === 'no') ? 'No' : 
+                          'No respondida'
+                        }
                       </span>
                     </td>
                     <td className="px-6 py-4">
