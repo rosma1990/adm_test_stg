@@ -321,11 +321,15 @@ export default function SeguridadClient() {
             </button>
             
             {Array.from({ length: Math.min(5, totalPages) }).map((_, idx) => {
-              // Simple logic for showing up to 5 pages
-              let pageNum = page - 2 + idx;
-              if (page < 3) pageNum = idx + 1;
-              if (page > totalPages - 2) pageNum = totalPages - 4 + idx;
-              pageNum = Math.max(1, pageNum);
+              let pageNum;
+              if (totalPages <= 5) {
+                pageNum = idx + 1;
+              } else {
+                pageNum = page - 2 + idx;
+                if (page < 3) pageNum = idx + 1;
+                else if (page > totalPages - 2) pageNum = totalPages - 4 + idx;
+              }
+
               if (pageNum > totalPages) return null;
 
               return (
