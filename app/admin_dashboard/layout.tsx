@@ -1,7 +1,19 @@
 import React from 'react';
 import Sidebar from './sidebar';
+import { createClient } from '@/lib/utils/supabase/server';
+import { redirect } from 'next/navigation';
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  const supabase = await createClient();
+  const { data: { session }, error } = await supabase.auth.getSession();
+
+  if (!session) {
+    redirect('/login');
+  }
+
+  const userMetadata = session.user?.user_metadata || {};
+  const avatarUrl = userMetadata.avatar_url;
+
   return (
     <div className="bg-background text-on-background font-body-sm text-body-sm h-screen w-full overflow-hidden flex">
       {/* SideNavBar */}
@@ -25,8 +37,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <button className="text-slate-500 hover:bg-slate-50 hover:text-blue-600 transition-colors px-3 py-1.5 rounded-DEFAULT border border-slate-200 cursor-pointer active:opacity-80 transition-all hidden sm:block">
               Settings
             </button>
-            <div className="w-8 h-8 rounded-full bg-primary-fixed-dim overflow-hidden border border-slate-200 cursor-pointer">
-              <img alt="User Avatar" className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiWHX0bZqtcNQi1gtbl94EmBnIqTOUxTab8pSpXjeiCTa6HE40-hkh2ZnqM0IEI4-mSdqb76VJHoGeylkNCSBgqQfIyBa4B1OASxacHoL6tG26vut_EOX-4ImI1SHkj1Ya-Znfv65Tv2zgpfhz1yS-m-ZvzPNOwd0uwkcq-pZzVW6z9QXP4MoqzUd-tqcUWQT81xIea12SBXavlm6J4Yrqjd4PuRI4DU3THBAJiJJyTprqTNOTALYXrHwA-BLuJYQ0ZfK-s3mrcE5V" />
+            <div className="w-8 h-8 rounded-full bg-primary-fixed-dim overflow-hidden border border-slate-200 cursor-pointer flex items-center justify-center">
+              {avatarUrl ? (
+                <img alt="User Avatar" className="w-full h-full object-cover" src={avatarUrl} />
+              ) : (
+                <span className="material-symbols-outlined text-primary">account_circle</span>
+              )}
             </div>
           </div>
         </header>

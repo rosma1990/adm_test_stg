@@ -2,10 +2,13 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { createClient } from '@/lib/utils/supabase/client';
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const supabase = createClient();
 
   const getLinkClass = (path: string) => {
     const isActive = pathname === path || (path !== '/admin_dashboard' && pathname.startsWith(path));
@@ -13,6 +16,13 @@ export default function Sidebar() {
       return "flex items-center space-x-3 px-3 py-2 bg-blue-50 text-blue-700 rounded-md font-semibold cursor-pointer active:opacity-80 transition-all duration-200 ease-in-out";
     }
     return "flex items-center space-x-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 hover:text-slate-900 transition-all cursor-pointer active:opacity-80 duration-200 ease-in-out rounded-md";
+  };
+
+  const handleLogout = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    await supabase.auth.signOut();
+    router.push('/login');
+    router.refresh();
   };
 
   return (
@@ -40,9 +50,13 @@ export default function Sidebar() {
           <span className="material-symbols-outlined">event</span>
           <span>Citas</span>
         </Link>
-        <Link className={getLinkClass('/admin_dashboard/usuarios')} href="#">
+        <Link className={getLinkClass('/admin_dashboard/usuarios')} href="/admin_dashboard/usuarios">
           <span className="material-symbols-outlined">group</span>
           <span>Usuarios</span>
+        </Link>
+        <Link className={getLinkClass('/admin_dashboard/seguridad')} href="/admin_dashboard/seguridad">
+          <span className="material-symbols-outlined">security</span>
+          <span>Seguridad</span>
         </Link>
         <Link className={getLinkClass('/admin_dashboard/reportes')} href="#">
           <span className="material-symbols-outlined">analytics</span>
@@ -55,10 +69,10 @@ export default function Sidebar() {
           <span className="material-symbols-outlined">help</span>
           <span>Help Center</span>
         </Link>
-        <Link className={getLinkClass('/logout')} href="#">
+        <button onClick={handleLogout} className="w-full flex items-center space-x-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 hover:text-slate-900 transition-all cursor-pointer active:opacity-80 duration-200 ease-in-out rounded-md">
           <span className="material-symbols-outlined">logout</span>
-          <span>Logout</span>
-        </Link>
+          <span>Cerrar sesión</span>
+        </button>
       </div>
     </nav>
   );
