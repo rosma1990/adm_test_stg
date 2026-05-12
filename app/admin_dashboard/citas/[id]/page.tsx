@@ -53,7 +53,9 @@ export default async function AppointmentDetailPage({
   }
 
   if (user) {
-    const childName = appointment.assessments?.children?.nombre || 'Desconocido';
+    const assessment = Array.isArray(appointment.assessments) ? appointment.assessments[0] : appointment.assessments;
+    const child = Array.isArray(assessment?.children) ? assessment?.children[0] : assessment?.children;
+    const childName = child?.nombre || 'Desconocido';
     await logSecurityEvent({
       userName: user.user_metadata?.full_name || user.email || 'Desconocido',
       userRole: user.user_metadata?.role || 'Admin',
