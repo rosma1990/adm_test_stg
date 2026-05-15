@@ -73,7 +73,7 @@ export default function LoginPage() {
               priority
             />
           </div>
-          <h1 className="text-h1 mb-xs" style={{ fontFamily: 'var(--font-inter-next), Inter, sans-serif', fontWeight: 700, color: '#1EAFCE' }}>NEURO TEST</h1>
+          <h1 className="text-h1 mb-xs" style={{ fontFamily: 'var(--font-inter-next), Inter, sans-serif', fontWeight: 700, color: '#002D62' }}>NEURO TEST</h1>
           <h2 className="font-h3 text-h3 text-on-surface-variant font-normal">
             Admin Login
           </h2>
@@ -166,7 +166,7 @@ export default function LoginPage() {
 
         {/* Footer */}
         <div className="mt-xl text-center">
-          <p className="font-body-sm text-body-sm" style={{ fontFamily: 'var(--font-inter-next), Inter, sans-serif', fontWeight: 700, color: '#1EAFCE' }}>NEURO TEST</p>
+          <p className="font-body-sm text-body-sm" style={{ fontFamily: 'var(--font-inter-next), Inter, sans-serif', fontWeight: 700, color: '#002D62' }}>NEURO TEST</p>
         </div>
       </main>
     </div>

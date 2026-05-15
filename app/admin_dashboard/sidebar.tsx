@@ -54,7 +54,7 @@ export default function Sidebar() {
           />
         </div>
         <div>
-          <h1 className="text-2xl tracking-tight" style={{ fontFamily: 'var(--font-inter-next), Inter, sans-serif', fontWeight: 700, color: '#1EAFCE' }}>NEURO TEST</h1>
+          <h1 className="text-2xl tracking-tight" style={{ fontFamily: 'var(--font-inter-next), Inter, sans-serif', fontWeight: 700, color: '#002D62' }}>NEURO TEST</h1>
           <p className="text-xs text-slate-500 font-label-xs">Panel de Administración</p>
         </div>
       </div>
