@@ -103,10 +103,6 @@ export default async function AdminDashboardPage() {
             <span className="material-symbols-outlined text-[18px]">download</span>
             <span>Exportar</span>
           </button>
-          <button className="px-4 py-2 bg-primary text-on-primary rounded-DEFAULT font-label-md text-label-md hover:bg-surface-tint transition-colors shadow-sm flex items-center space-x-2">
-            <span className="material-symbols-outlined text-[18px]">add</span>
-            <span>Nuevo Test</span>
-          </button>
         </div>
       </div>
 

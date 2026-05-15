@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { createClient } from '@/lib/utils/supabase/client';
 import { useRouter } from 'next/navigation';
 import { logAuthEvent } from './actions';
@@ -63,12 +64,16 @@ export default function LoginPage() {
       <main className="w-full max-w-[400px] flex flex-col items-center">
         {/* Logo Area */}
         <div className="mb-xl text-center">
-          <div className="w-24 h-24 bg-primary-fixed rounded-full flex items-center justify-center mx-auto mb-md shadow-sm border border-outline-variant">
-            <span className="material-symbols-outlined text-primary text-[48px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-              sentiment_satisfied
-            </span>
+          <div className="w-24 h-24 flex items-center justify-center mx-auto mb-md">
+            <Image
+              src="/neuro-test-logo.png"
+              alt="NEURO TEST Logo"
+              width={96}
+              height={96}
+              priority
+            />
           </div>
-          <h1 className="font-h1 text-h1 text-on-surface mb-xs">AGA</h1>
+          <h1 className="text-h1 mb-xs" style={{ fontFamily: 'var(--font-inter-next), Inter, sans-serif', fontWeight: 700, color: '#1EAFCE' }}>NEURO TEST</h1>
           <h2 className="font-h3 text-h3 text-on-surface-variant font-normal">
             Admin Login
           </h2>
@@ -95,7 +100,7 @@ export default function LoginPage() {
                   className="block w-full pl-[40px] pr-sm py-sm rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface focus:ring-2 focus:ring-primary focus:border-primary transition-colors font-body-sm text-body-sm"
                   id="email"
                   name="email"
-                  placeholder="admin@autismoguatemala.org"
+                  placeholder="Email"
                   required
                   type="email"
                   value={email}
@@ -155,23 +160,13 @@ export default function LoginPage() {
                 <span className="material-symbols-outlined text-[20px]">account_circle</span>
                 <span>Continuar con Google</span>
               </button>
-              <div className="flex gap-md">
-                <button className="flex-1 flex items-center justify-center gap-sm py-sm border border-outline-variant rounded-lg bg-surface-container-low hover:bg-surface-variant transition-colors text-on-surface font-label-md" type="button">
-                  <span className="material-symbols-outlined text-[20px]">public</span>
-                  <span>Facebook</span>
-                </button>
-                <button className="flex-1 flex items-center justify-center gap-sm py-sm border border-outline-variant rounded-lg bg-surface-container-low hover:bg-surface-variant transition-colors text-on-surface font-label-md" type="button">
-                  <span className="material-symbols-outlined text-[20px]">work</span>
-                  <span>LinkedIn</span>
-                </button>
-              </div>
             </div>
           </form>
         </div>
 
         {/* Footer */}
         <div className="mt-xl text-center">
-          <p className="font-body-sm text-body-sm text-on-surface-variant">Asociación Guatemalteca por el Autismo</p>
+          <p className="font-body-sm text-body-sm" style={{ fontFamily: 'var(--font-inter-next), Inter, sans-serif', fontWeight: 700, color: '#1EAFCE' }}>NEURO TEST</p>
         </div>
       </main>
     </div>

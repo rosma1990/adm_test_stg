@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reportes - AGA Clinical</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#c1c7d2",
+                      "on-primary-fixed": "#001c37",
+                      "surface-container-highest": "#e0e3e5",
+                      "surface-container": "#eceef0",
+                      "primary-fixed-dim": "#a0caff",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed-variant": "#5c2e8f",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#38485d",
+                      "tertiary-fixed-dim": "#b7c8e1",
+                      "secondary-container": "#c696fd",
+                      "error-container": "#ffdad6",
+                      "secondary-fixed-dim": "#dbb8ff",
+                      "on-secondary": "#ffffff",
+                      "background": "#f7f9fb",
+                      "tertiary-fixed": "#d3e4fe",
+                      "surface-tint": "#0061a5",
+                      "on-secondary-fixed": "#2b0053",
+                      "secondary": "#7548a9",
+                      "on-tertiary-fixed": "#0b1c30",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-container": "#542687",
+                      "on-primary-container": "#fdfcff",
+                      "inverse-surface": "#2d3133",
+                      "on-error": "#ffffff",
+                      "surface-bright": "#f7f9fb",
+                      "on-background": "#191c1e",
+                      "surface-container-lowest": "#ffffff",
+                      "outline": "#717782",
+                      "on-primary-fixed-variant": "#00497e",
+                      "secondary-fixed": "#efdbff",
+                      "primary-fixed": "#d2e4ff",
+                      "on-surface-variant": "#414751",
+                      "on-error-container": "#93000a",
+                      "surface-container-high": "#e6e8ea",
+                      "surface-variant": "#e0e3e5",
+                      "tertiary-container": "#66768d",
+                      "on-tertiary-container": "#fdfcff",
+                      "inverse-on-surface": "#eff1f3",
+                      "primary": "#005ea1",
+                      "surface-dim": "#d8dadc",
+                      "primary-container": "#2b78bf",
+                      "surface-container-low": "#f2f4f6",
+                      "on-surface": "#191c1e",
+                      "tertiary": "#4d5d73",
+                      "surface": "#f7f9fb",
+                      "inverse-primary": "#a0caff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "xs": "0.25rem",
+                      "xl": "2rem",
+                      "md": "1rem",
+                      "gutter": "1rem",
+                      "lg": "1.5rem",
+                      "container-max": "1440px",
+                      "sm": "0.5rem",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "label-xs": [
+                              "Inter"
+                      ],
+                      "h2": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "h3": [
+                              "Inter"
+                      ],
+                      "h1": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-xs": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "h2": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "h3": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "h1": [
+                              "36px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-sm min-h-screen">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-lowest dark:bg-surface-dim text-primary dark:text-primary-fixed-dim font-label-md text-label-md fixed left-0 top-0 h-screen w-[280px] z-40 overflow-y-auto border-r border-surface-container-highest dark:border-outline-variant shadow-sm dark:shadow-none transition-all duration-200 ease-in-out flex flex-col py-lg px-md gap-xs hidden md:flex">
+<div class="mb-xl px-sm">
+<h1 class="font-h1 text-h3 text-primary dark:text-primary-fixed-dim">AGA Clinical</h1>
+<p class="font-label-xs text-label-xs text-on-surface-variant mt-sm">Management System</p>
+</div>
+<button class="bg-primary text-on-primary font-label-md text-label-md py-sm px-md rounded-full shadow-sm hover:bg-primary-container hover:text-on-primary-container transition-colors w-full flex items-center justify-center gap-sm mb-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+            New Record
+        </button>
+<div class="flex-1 flex flex-col gap-xs">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">folder_shared</span>
+                Expedientes
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+                Citas
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">group</span>
+                Usuarios
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary dark:text-primary-fixed-dim font-bold bg-primary-container/10 dark:bg-primary-container/20 border-r-4 border-primary dark:border-primary-fixed-dim" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assessment</span>
+                Reportes
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Configuración
+            </a>
+</div>
+<div class="mt-auto pt-lg border-t border-surface-container-highest">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Log Out
+            </a>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-surface-dim text-primary dark:text-primary-fixed-dim font-label-md text-label-md fixed top-0 right-0 left-[280px] h-16 z-30 border-b border-surface-container-highest dark:border-outline-variant shadow-sm dark:shadow-none flex items-center justify-between px-lg w-full">
+<div class="flex items-center gap-md w-full max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-full py-2 pl-xl pr-md text-body-sm font-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-sm rounded-full text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors active:scale-[0.98]">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-sm rounded-full text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors active:scale-[0.98]">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="text-primary font-label-md text-label-md hover:bg-surface-container px-sm py-xs rounded transition-colors">
+                Support
+            </button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-highest ml-sm">
+<img alt="Administrator profile photo" class="w-full h-full object-cover" data-alt="A close up professional headshot of a corporate administrator in a modern office setting. The lighting is bright and clean, typical of a high end professional environment. The person looks approachable yet serious, matching a clinical or administrative software platform aesthetic. Soft white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiXz2w4w7_lNo0xgevNjbbR0gMzdNCRBllvDZtECCA7fhbwtIOb2RghBftL5nI1oWnOKL9BpY9YvEpg59TML3CeEMr6wE7FgDqk5_eK8_JK8tP7FCM0Z6GUyvsdx6UUjQ7Alk9qg_VziDOakjRsXUU5tB2w1H1KHvR0BpsY1Eb8pTArP6r4Bc1z7DS7sqr5KW6vjuprU4lfflcQ60E4SqhxcURsc7au7bfd-9OTh86AgoSXQ9vToAWNmlpzuAyZwZtewDwINHUwv-O"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-[88px] pl-[312px] pr-xl pb-xl min-h-screen max-w-[container-max] mx-auto">
+<div class="flex items-center justify-between mb-xl">
+<div>
+<h2 class="font-h1 text-h2 text-on-surface">Reportes Avanzados</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-xs">Generación y exportación de datos clínicos y operativos.</p>
+</div>
+</div>
+<!-- Reports Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-lg mb-xl">
+<!-- Report Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container-highest p-lg flex flex-col">
+<div class="flex items-start gap-md mb-md">
+<div class="w-10 h-10 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">assignment</span>
+</div>
+<div>
+<h3 class="font-h3 text-h3 text-on-surface mb-xs">Evaluaciones M-CHAT-R/F</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Export clinical data and risk results for patient evaluations.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md mb-lg mt-auto">
+<div>
+<label class="block font-label-xs text-label-xs text-on-surface-variant mb-xs">Rango de fechas</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-md py-sm px-sm text-body-sm font-body-sm focus:outline-none focus:border-primary transition-colors">
+<option>Últimos 30 días</option>
+<option>Último trimestre</option>
+<option>Año actual</option>
+</select>
+</div>
+<div>
+<label class="block font-label-xs text-label-xs text-on-surface-variant mb-xs">Sede</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-md py-sm px-sm text-body-sm font-body-sm focus:outline-none focus:border-primary transition-colors">
+<option>Todas las sedes</option>
+<option>Sede Central</option>
+<option>Sede Norte</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-sm mt-auto pt-md border-t border-surface-container-highest">
+<button class="bg-primary text-on-primary font-label-md text-label-md py-sm px-md rounded-lg hover:bg-primary-container transition-colors flex items-center gap-xs flex-1 justify-center">
+<span class="material-symbols-outlined">download</span>
+                        Generar Reporte
+                    </button>
+<button class="bg-surface text-primary border border-primary font-label-md text-label-md py-sm px-sm rounded-lg hover:bg-primary-container/5 transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</button>
+</div>
+</div>
+<!-- Report Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container-highest p-lg flex flex-col">
+<div class="flex items-start gap-md mb-md">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/20 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person_play</span>
+</div>
+<div>
+<h3 class="font-h3 text-h3 text-on-surface mb-xs">Productividad de Especialistas</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Track evaluations and session completion by staff member.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md mb-lg mt-auto">
+<div>
+<label class="block font-label-xs text-label-xs text-on-surface-variant mb-xs">Rango de fechas</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-md py-sm px-sm text-body-sm font-body-sm focus:outline-none focus:border-primary transition-colors">
+<option>Mes actual</option>
+<option>Mes anterior</option>
+<option>Personalizado</option>
+</select>
+</div>
+<div>
+<label class="block font-label-xs text-label-xs text-on-surface-variant mb-xs">Especialidad</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-md py-sm px-sm text-body-sm font-body-sm focus:outline-none focus:border-primary transition-colors">
+<option>Todos los roles</option>
+<option>Psicólogos</option>
+<option>Terapeutas</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-sm mt-auto pt-md border-t border-surface-container-highest">
+<button class="bg-primary text-on-primary font-label-md text-label-md py-sm px-md rounded-lg hover:bg-primary-container transition-colors flex items-center gap-xs flex-1 justify-center">
+<span class="material-symbols-outlined">download</span>
+                        Generar Reporte
+                    </button>
+<button class="bg-surface text-primary border border-primary font-label-md text-label-md py-sm px-sm rounded-lg hover:bg-primary-container/5 transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">table_view</span>
+</button>
+</div>
+</div>
+<!-- Report Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container-highest p-lg flex flex-col">
+<div class="flex items-start gap-md mb-md">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container/20 flex items-center justify-center text-tertiary shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<div>
+<h3 class="font-h3 text-h3 text-on-surface mb-xs">Distribución por Sedes</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Compare regional activity, patient volume, and resources.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md mb-lg mt-auto">
+<div>
+<label class="block font-label-xs text-label-xs text-on-surface-variant mb-xs">Período</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-md py-sm px-sm text-body-sm font-body-sm focus:outline-none focus:border-primary transition-colors">
+<option>Trimestre actual</option>
+<option>Año hasta la fecha</option>
+</select>
+</div>
+<div>
+<label class="block font-label-xs text-label-xs text-on-surface-variant mb-xs">Métrica</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-md py-sm px-sm text-body-sm font-body-sm focus:outline-none focus:border-primary transition-colors">
+<option>Nuevos Pacientes</option>
+<option>Sesiones Completadas</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-sm mt-auto pt-md border-t border-surface-container-highest">
+<button class="bg-primary text-on-primary font-label-md text-label-md py-sm px-md rounded-lg hover:bg-primary-container transition-colors flex items-center gap-xs flex-1 justify-center">
+<span class="material-symbols-outlined">download</span>
+                        Descargar PDF
+                    </button>
+</div>
+</div>
+<!-- Report Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container-highest p-lg flex flex-col">
+<div class="flex items-start gap-md mb-md">
+<div class="w-10 h-10 rounded-lg bg-error-container/50 flex items-center justify-center text-error shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">demography</span>
+</div>
+<div>
+<h3 class="font-h3 text-h3 text-on-surface mb-xs">Demografía de Pacientes</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Export age, demographic, and aggregated risk distribution data.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md mb-lg mt-auto">
+<div>
+<label class="block font-label-xs text-label-xs text-on-surface-variant mb-xs">Rango de Edad</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-md py-sm px-sm text-body-sm font-body-sm focus:outline-none focus:border-primary transition-colors">
+<option>Todos (0-18 años)</option>
+<option>16-30 meses</option>
+<option>3-5 años</option>
+</select>
+</div>
+<div>
+<label class="block font-label-xs text-label-xs text-on-surface-variant mb-xs">Nivel de Riesgo</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-md py-sm px-sm text-body-sm font-body-sm focus:outline-none focus:border-primary transition-colors">
+<option>Todos los niveles</option>
+<option>Alto Riesgo</option>
+<option>Riesgo Medio</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-sm mt-auto pt-md border-t border-surface-container-highest">
+<button class="bg-primary text-on-primary font-label-md text-label-md py-sm px-md rounded-lg hover:bg-primary-container transition-colors flex items-center gap-xs flex-1 justify-center">
+<span class="material-symbols-outlined">download</span>
+                        Descargar Excel
+                    </button>
+</div>
+</div>
+</div>
+<!-- Recent Downloads Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container-highest overflow-hidden">
+<div class="px-lg py-md border-b border-surface-container-highest bg-surface-bright">
+<h3 class="font-h3 text-h3 text-on-surface">Historial de Reportes</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-surface-container-highest">
+<th class="py-sm px-lg font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider">Report Name</th>
+<th class="py-sm px-lg font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider">Date Generated</th>
+<th class="py-sm px-lg font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider">Format</th>
+<th class="py-sm px-lg font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-highest">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-md px-lg font-body-sm text-body-sm text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-surface-tint text-opacity-70">description</span>
+                                Evaluaciones_Octubre_2023
+                            </td>
+<td class="py-md px-lg font-body-sm text-body-sm text-on-surface-variant">Oct 24, 2023 - 14:30</td>
+<td class="py-md px-lg">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-secondary-container/30 text-on-secondary-container">PDF</span>
+</td>
+<td class="py-md px-lg text-right">
+<button class="text-primary hover:text-primary-container transition-colors font-label-md text-label-md">Download</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-md px-lg font-body-sm text-body-sm text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-surface-tint text-opacity-70">table</span>
+                                Productividad_Trimestre3
+                            </td>
+<td class="py-md px-lg font-body-sm text-body-sm text-on-surface-variant">Oct 01, 2023 - 09:15</td>
+<td class="py-md px-lg">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-tertiary-container/30 text-on-tertiary-container">CSV</span>
+</td>
+<td class="py-md px-lg text-right">
+<button class="text-primary hover:text-primary-container transition-colors font-label-md text-label-md">Download</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-md px-lg font-body-sm text-body-sm text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-surface-tint text-opacity-70">description</span>
+                                Demografia_General_SedeCentral
+                            </td>
+<td class="py-md px-lg font-body-sm text-body-sm text-on-surface-variant">Sep 15, 2023 - 11:45</td>
+<td class="py-md px-lg">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-secondary-container/30 text-on-secondary-container">PDF</span>
+</td>
+<td class="py-md px-lg text-right">
+<button class="text-primary hover:text-primary-container transition-colors font-label-md text-label-md">Download</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-lg py-sm border-t border-surface-container-highest bg-surface-bright flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Showing last 3 generated reports</span>
+<button class="text-primary hover:text-primary-container font-label-md text-label-md transition-colors">View All</button>
+</div>
+</div>
+</main>
+</body></html>
