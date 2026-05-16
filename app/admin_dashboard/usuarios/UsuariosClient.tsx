@@ -216,7 +216,7 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
               <tr className="bg-slate-50 border-b border-slate-200">
                 <th className="px-lg py-4 font-label-md text-slate-600">Usuario</th>
                 <th className="px-lg py-4 font-label-md text-slate-600">Rol</th>
-                <th className="px-lg py-4 font-label-md text-slate-600">Sede</th>
+                <th className="px-lg py-4 font-label-md text-slate-600">Institución</th>
                 <th className="px-lg py-4 font-label-md text-slate-600">Estado</th>
                 <th className="px-lg py-4 font-label-md text-slate-600">Último Acceso</th>
                 <th className="px-lg py-4 font-label-md text-slate-600 text-right">Acciones</th>
@@ -347,7 +347,7 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
             </div>
             <div className="bg-white/10 backdrop-blur-md rounded-xl p-md">
               <p className="text-xs font-bold uppercase tracking-widest text-blue-200 mb-1">Coordinadores</p>
-              <p className="text-xl font-bold">Gestión Sedes</p>
+              <p className="text-xl font-bold">Gestión Institucional</p>
             </div>
             <div className="bg-white/10 backdrop-blur-md rounded-xl p-md">
               <p className="text-xs font-bold uppercase tracking-widest text-blue-200 mb-1">Especialistas</p>
@@ -430,7 +430,7 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
                         onChange={(e) => setEmail(e.target.value)}
                         disabled={!!editingUser}
                         className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm outline-none text-slate-800 disabled:bg-slate-50 disabled:text-slate-500" 
-                        placeholder="usuario@aga.org.gt" 
+                        placeholder="Correo Electrónico" 
                         type="email"
                       />
                     </div>
@@ -529,7 +529,7 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
                         className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm outline-none text-slate-800" 
-                        placeholder="aperez_aga" 
+                        placeholder="Nombre de Usuario" 
                         type="text"
                       />
                     </div>
