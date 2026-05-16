@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
 import { createClient } from '@/lib/utils/supabase/client';
 import { useRouter } from 'next/navigation';
 import { logAuthEvent } from './actions';
@@ -100,15 +99,13 @@ export default function LoginPage() {
         {/* Logo Area */}
         <div className="mb-xl text-center">
           <div className="w-24 h-24 flex items-center justify-center mx-auto mb-md">
-            <Image
+            <img
               src="/neuro-test-logo.png"
               alt="NEURO TEST Logo"
-              width={96}
-              height={96}
-              priority
+              className="w-24 h-auto"
             />
           </div>
-          <h1 className="text-h1 mb-xs" style={{ fontFamily: 'var(--font-inter-next), Inter, sans-serif', fontWeight: 700, color: '#002D62' }}>NEURO TEST</h1>
+          <h1 className="text-h1 mb-xs" style={{ fontFamily: 'var(--font-inter-next), Inter, sans-serif', fontWeight: 600, color: '#002D62' }}>NEURO TEST</h1>
           {institutionLogo && (
             <div className="flex items-center justify-center gap-2 mt-2 px-4 py-1.5 bg-slate-50 rounded-full border border-slate-200 shadow-sm">
               <img
@@ -211,7 +208,7 @@ export default function LoginPage() {
 
         {/* Footer */}
         <div className="mt-xl text-center">
-          <p className="font-body-sm text-body-sm" style={{ fontFamily: 'var(--font-inter-next), Inter, sans-serif', fontWeight: 700, color: '#002D62' }}>NEURO TEST</p>
+          <p className="font-body-sm text-body-sm" style={{ fontFamily: 'var(--font-inter-next), Inter, sans-serif', fontWeight: 600, color: '#002D62' }}>NEURO TEST</p>
         </div>
       </main>
     </div>

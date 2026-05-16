@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { createClient } from '@/lib/utils/supabase/client';
@@ -62,11 +61,10 @@ export default function Sidebar({ userRole, institutionLogo, institutionName }: 
               className="w-10 h-10 object-contain"
             />
           ) : (
-            <Image
+            <img
               src="/neuro-test-logo.png"
               alt="NEURO TEST Logo"
-              width={40}
-              height={40}
+              className="w-10 h-auto"
             />
           )}
         </div>
@@ -92,7 +90,7 @@ export default function Sidebar({ userRole, institutionLogo, institutionName }: 
             </>
           ) : (
             <>
-              <h1 className="text-2xl tracking-tight" style={{ fontFamily: 'var(--font-inter-next), Inter, sans-serif', fontWeight: 700, color: '#002D62' }}>NEURO TEST</h1>
+              <h1 className="text-2xl tracking-tight" style={{ fontFamily: 'var(--font-inter-next), Inter, sans-serif', fontWeight: 600, color: '#002D62' }}>NEURO TEST</h1>
               <p className="text-xs text-slate-500 font-label-xs">Panel de Administración</p>
             </>
           )}
