@@ -1,6 +1,8 @@
 import React from 'react';
 import { createClient } from '@/lib/utils/supabase/server';
+import { redirect } from 'next/navigation';
 import { BarChart, DonutChart } from './charts';
+import { normalizeRole, hasAccess, getDefaultRoute } from '@/lib/roles';
 
 // Helper to format dates
 const formatDate = (dateString: string) => {
@@ -14,6 +16,16 @@ const formatDate = (dateString: string) => {
 
 export default async function AdminDashboardPage() {
   const supabase = await createClient();
+
+  // RBAC: Check role access
+  const { data: { user } } = await supabase.auth.getUser();
+  if (user) {
+    const role = normalizeRole(user.user_metadata?.role);
+    if (!hasAccess(role, '/admin_dashboard')) {
+      redirect(getDefaultRoute(role));
+    }
+  }
+
 
   // 1. Total Tests
   const { count: totalTests } = await supabase

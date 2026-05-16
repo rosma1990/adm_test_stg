@@ -5,12 +5,21 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { createClient } from '@/lib/utils/supabase/client';
+import { type UserRole, getAllowedRoutes } from '@/lib/roles';
 
-export default function Sidebar() {
+type SidebarProps = {
+  userRole: UserRole;
+  institutionLogo: string | null;
+  institutionName: string | null;
+};
+
+export default function Sidebar({ userRole, institutionLogo, institutionName }: SidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const supabase = createClient();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const allowedRoutes = getAllowedRoutes(userRole);
 
   // Close mobile drawer on route change
   useEffect(() => {
@@ -45,49 +54,58 @@ export default function Sidebar() {
   const navContent = (
     <>
       <div className="mb-8 px-4 flex items-center space-x-3">
-        <div className="w-10 h-10 flex items-center justify-center flex-shrink-0">
-          <Image
-            src="/neuro-test-logo.png"
-            alt="NEURO TEST Logo"
-            width={40}
-            height={40}
-          />
+        <div className="w-10 h-10 flex items-center justify-center flex-shrink-0 rounded-lg overflow-hidden">
+          {institutionLogo ? (
+            <img
+              src={institutionLogo}
+              alt={institutionName || 'Institución'}
+              className="w-10 h-10 object-contain"
+            />
+          ) : (
+            <Image
+              src="/neuro-test-logo.png"
+              alt="NEURO TEST Logo"
+              width={40}
+              height={40}
+            />
+          )}
         </div>
-        <div>
-          <h1 className="text-2xl tracking-tight" style={{ fontFamily: 'var(--font-inter-next), Inter, sans-serif', fontWeight: 700, color: '#002D62' }}>NEURO TEST</h1>
-          <p className="text-xs text-slate-500 font-label-xs">Panel de Administración</p>
+        <div className="min-w-0">
+          {institutionName ? (
+            <>
+              <h1
+                className={`leading-tight tracking-tight ${institutionName.length > 30 ? 'text-xs' : institutionName.length > 20 ? 'text-sm' : 'text-base'}`}
+                style={{
+                  fontFamily: 'var(--font-inter-next), Inter, sans-serif',
+                  fontWeight: 700,
+                  color: '#002D62',
+                  display: '-webkit-box',
+                  WebkitLineClamp: 2,
+                  WebkitBoxOrient: 'vertical',
+                  overflow: 'hidden',
+                  wordBreak: 'break-word',
+                }}
+              >
+                {institutionName}
+              </h1>
+              <p className="text-[10px] text-slate-400 font-label-xs tracking-wide uppercase mt-0.5">NEURO TEST</p>
+            </>
+          ) : (
+            <>
+              <h1 className="text-2xl tracking-tight" style={{ fontFamily: 'var(--font-inter-next), Inter, sans-serif', fontWeight: 700, color: '#002D62' }}>NEURO TEST</h1>
+              <p className="text-xs text-slate-500 font-label-xs">Panel de Administración</p>
+            </>
+          )}
         </div>
       </div>
 
       <div className="flex-1 space-y-1">
-        <Link className={getLinkClass('/admin_dashboard')} href="/admin_dashboard">
-          <span className="material-symbols-outlined">dashboard</span>
-          <span>Dashboard</span>
-        </Link>
-        <Link className={getLinkClass('/admin_dashboard/expedientes')} href="/admin_dashboard/expedientes">
-          <span className="material-symbols-outlined">folder</span>
-          <span>Expedientes</span>
-        </Link>
-        <Link className={getLinkClass('/admin_dashboard/citas')} href="/admin_dashboard/citas">
-          <span className="material-symbols-outlined">event</span>
-          <span>Citas</span>
-        </Link>
-        <Link className={getLinkClass('/admin_dashboard/usuarios')} href="/admin_dashboard/usuarios">
-          <span className="material-symbols-outlined">group</span>
-          <span>Usuarios</span>
-        </Link>
-        <Link className={getLinkClass('/admin_dashboard/seguridad')} href="/admin_dashboard/seguridad">
-          <span className="material-symbols-outlined">security</span>
-          <span>Seguridad</span>
-        </Link>
-        <Link className={getLinkClass('/admin_dashboard/reportes')} href="/admin_dashboard/reportes">
-          <span className="material-symbols-outlined">analytics</span>
-          <span>Reportes</span>
-        </Link>
-        <Link className={getLinkClass('/admin_dashboard/instituciones')} href="/admin_dashboard/instituciones">
-          <span className="material-symbols-outlined">location_on</span>
-          <span>Instituciones</span>
-        </Link>
+        {allowedRoutes.map((route) => (
+          <Link key={route.path} className={getLinkClass(route.path)} href={route.path}>
+            <span className="material-symbols-outlined">{route.icon}</span>
+            <span>{route.label}</span>
+          </Link>
+        ))}
       </div>
 
       <div className="mt-auto space-y-1 pt-4 border-t border-slate-200">

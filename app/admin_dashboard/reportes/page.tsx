@@ -1,6 +1,19 @@
 import React from 'react';
+import { createClient } from '@/lib/utils/supabase/server';
+import { redirect } from 'next/navigation';
+import { normalizeRole, hasAccess, getDefaultRoute } from '@/lib/roles';
 
-export default function ReportesPage() {
+export default async function ReportesPage() {
+  // RBAC: Check role access
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (user) {
+    const role = normalizeRole(user.user_metadata?.role);
+    if (!hasAccess(role, '/admin_dashboard/reportes')) {
+      redirect(getDefaultRoute(role));
+    }
+  }
+
   return (
     <div className="max-w-container-max mx-auto space-y-xl">
       {/* Header */}

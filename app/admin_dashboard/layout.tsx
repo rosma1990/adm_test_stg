@@ -2,6 +2,7 @@ import React from 'react';
 import Sidebar from './sidebar';
 import { createClient } from '@/lib/utils/supabase/server';
 import { redirect } from 'next/navigation';
+import { normalizeRole } from '@/lib/roles';
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
@@ -15,11 +16,32 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   const userMetadata = user.user_metadata || {};
   const avatarUrl = userMetadata.avatar_url || userMetadata.picture;
+  const userRole = normalizeRole(userMetadata.role);
+
+  // Fetch institution branding for the sidebar
+  let institutionLogo: string | null = null;
+  let institutionName: string | null = null;
+  if (userMetadata.sede) {
+    const { data: inst } = await supabase
+      .from('instituciones')
+      .select('logo_url, nombre')
+      .eq('nombre', userMetadata.sede)
+      .eq('activa', true)
+      .single();
+    if (inst) {
+      institutionLogo = inst.logo_url;
+      institutionName = inst.nombre;
+    }
+  }
 
   return (
     <div className="bg-background text-on-background font-body-sm text-body-sm h-screen w-full overflow-hidden flex">
       {/* SideNavBar */}
-      <Sidebar />
+      <Sidebar
+        userRole={userRole}
+        institutionLogo={institutionLogo}
+        institutionName={institutionName}
+      />
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col ml-0 md:ml-[280px] h-screen">

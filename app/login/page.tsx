@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { createClient } from '@/lib/utils/supabase/client';
 import { useRouter } from 'next/navigation';
 import { logAuthEvent } from './actions';
+import { normalizeRole, getDefaultRoute } from '@/lib/roles';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -14,6 +15,33 @@ export default function LoginPage() {
 
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [institutionLogo, setInstitutionLogo] = useState<string | null>(null);
+  const [institutionName, setInstitutionName] = useState<string | null>(null);
+
+  // On mount, check if user is already logged in and fetch their institution logo
+  useEffect(() => {
+    async function checkSession() {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user?.user_metadata?.sede) {
+        fetchInstitutionLogo(user.user_metadata.sede);
+      }
+    }
+    checkSession();
+  }, []);
+
+  const fetchInstitutionLogo = async (sedeName: string) => {
+    if (!sedeName) return;
+    const { data } = await supabase
+      .from('instituciones')
+      .select('logo_url, nombre')
+      .eq('nombre', sedeName)
+      .eq('activa', true)
+      .single();
+    if (data?.logo_url) {
+      setInstitutionLogo(data.logo_url);
+      setInstitutionName(data.nombre);
+    }
+  };
 
   const handleGoogleLogin = async () => {
     try {
@@ -51,7 +79,14 @@ export default function LoginPage() {
         throw error;
       }
       await logAuthEvent(email, 'Éxito');
-      router.push('/admin_dashboard');
+      // Redirect to role-appropriate landing page
+      const { data: { user } } = await supabase.auth.getUser();
+      const role = normalizeRole(user?.user_metadata?.role);
+      // Fetch institution logo before redirect (brief visual feedback)
+      if (user?.user_metadata?.sede) {
+        await fetchInstitutionLogo(user.user_metadata.sede);
+      }
+      router.push(getDefaultRoute(role));
     } catch (err: any) {
       setErrorMsg('Credenciales inválidas o error en el inicio de sesión');
     } finally {
@@ -74,7 +109,17 @@ export default function LoginPage() {
             />
           </div>
           <h1 className="text-h1 mb-xs" style={{ fontFamily: 'var(--font-inter-next), Inter, sans-serif', fontWeight: 700, color: '#002D62' }}>NEURO TEST</h1>
-          <h2 className="font-h3 text-h3 text-on-surface-variant font-normal">
+          {institutionLogo && (
+            <div className="flex items-center justify-center gap-2 mt-2 px-4 py-1.5 bg-slate-50 rounded-full border border-slate-200 shadow-sm">
+              <img
+                src={institutionLogo}
+                alt={institutionName || 'Institución'}
+                className="w-6 h-6 object-contain rounded"
+              />
+              <span className="text-xs font-medium text-slate-600">{institutionName}</span>
+            </div>
+          )}
+          <h2 className="font-h3 text-h3 text-on-surface-variant font-normal mt-2">
             Admin Login
           </h2>
         </div>

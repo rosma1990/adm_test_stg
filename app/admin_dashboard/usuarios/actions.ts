@@ -80,6 +80,7 @@ export async function updateUser(userId: string, formData: FormData) {
       phone: formData.get('phone') as string,
       status: status,
       role: formData.get('role') as string,
+      sede: formData.get('sede') as string,
     }
   };
 

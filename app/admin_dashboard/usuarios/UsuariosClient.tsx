@@ -16,11 +16,19 @@ type UserData = {
   phone?: string;
 };
 
-type Props = {
-  initialUsers: UserData[];
+type InstitucionOption = {
+  id: string;
+  nombre: string;
 };
 
-export default function UsuariosClient({ initialUsers }: Props) {
+type Props = {
+  initialUsers: UserData[];
+  instituciones: InstitucionOption[];
+  currentUserRole: string;
+  currentUserSede: string;
+};
+
+export default function UsuariosClient({ initialUsers, instituciones, currentUserRole, currentUserSede }: Props) {
   const [users, setUsers] = useState<UserData[]>(initialUsers);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -154,7 +162,7 @@ export default function UsuariosClient({ initialUsers }: Props) {
     setEmail('');
     setPhone('');
     setRole('');
-    setSede('');
+    setSede(currentUserRole === 'coordinador' ? currentUserSede : '');
     setUsername('');
     setPassword('');
     setStatus('Activo');
@@ -254,7 +262,9 @@ export default function UsuariosClient({ initialUsers }: Props) {
                       </span>
                     )}
                   </td>
-                  <td className="px-lg py-4 text-sm text-slate-600">{user.sede || 'No asignada'}</td>
+                  <td className="px-lg py-4 text-sm text-slate-600">
+                    {user.role?.toLowerCase() === 'superadmin' ? <span className="text-slate-400 italic">N/A</span> : (user.sede || 'No asignada')}
+                  </td>
                   <td className="px-lg py-4">
                     {user.status === 'Activo' ? (
                       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
@@ -480,22 +490,29 @@ export default function UsuariosClient({ initialUsers }: Props) {
                     )}
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-sm font-medium text-slate-700 block">Sede de Asignación</label>
-                    <div className="relative">
-                      <select 
-                        value={sede}
-                        onChange={(e) => setSede(e.target.value)}
-                        disabled={!!editingUser}
-                        className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm outline-none bg-white appearance-none text-slate-800 disabled:bg-slate-50 disabled:text-slate-500"
-                      >
-                        <option value="">Selecciona la ubicación</option>
-                        <option value="Sede Central - Guatemala">Sede Central - Guatemala</option>
-                        <option value="Sede Occidente - Quetzaltenango">Sede Occidente - Quetzaltenango</option>
-                        <option value="Sede Norte - Alta Verapaz">Sede Norte - Alta Verapaz</option>
-                        <option value="Sede Sur - Escuintla">Sede Sur - Escuintla</option>
-                      </select>
-                      <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
-                    </div>
+                    <label className="text-sm font-medium text-slate-700 block">Institución {role.toLowerCase() !== 'superadmin' && <span className="text-red-500">*</span>}</label>
+                    {role.toLowerCase() === 'superadmin' ? (
+                      <p className="text-sm text-slate-400 italic px-4 py-2">Los Superadmins no tienen institución asociada.</p>
+                    ) : (
+                      <div className="relative">
+                        <select
+                          required={role.toLowerCase() !== 'superadmin'}
+                          value={sede}
+                          onChange={(e) => setSede(e.target.value)}
+                          disabled={currentUserRole === 'coordinador' || (!!editingUser && currentUserRole !== 'superadmin')}
+                          className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm outline-none bg-white appearance-none text-slate-800 disabled:bg-slate-50 disabled:text-slate-500"
+                        >
+                          <option value="">Selecciona la institución</option>
+                          {currentUserRole === 'coordinador'
+                            ? <option value={currentUserSede}>{currentUserSede}</option>
+                            : instituciones.map((inst) => (
+                                <option key={inst.id} value={inst.nombre}>{inst.nombre}</option>
+                              ))
+                          }
+                        </select>
+                        <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+                      </div>
+                    )}
                   </div>
                 </div>
 

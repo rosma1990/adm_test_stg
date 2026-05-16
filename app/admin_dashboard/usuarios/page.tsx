@@ -1,8 +1,31 @@
 import React from 'react';
 import { createAdminClient } from '@/lib/utils/supabase/admin';
+import { createClient } from '@/lib/utils/supabase/server';
+import { redirect } from 'next/navigation';
+import { normalizeRole, hasAccess, getDefaultRoute } from '@/lib/roles';
 import UsuariosClient from './UsuariosClient';
 
 export default async function UsuariosPage() {
+  // RBAC: Check role access
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  const currentUserRole = normalizeRole(user?.user_metadata?.role);
+  const currentUserSede = user?.user_metadata?.sede || '';
+
+  if (user) {
+    if (!hasAccess(currentUserRole, '/admin_dashboard/usuarios')) {
+      redirect(getDefaultRoute(currentUserRole));
+    }
+  }
+
+  // Fetch active instituciones for the sede selector
+  const adminSupabase = createAdminClient();
+  const { data: instituciones } = await adminSupabase
+    .from('instituciones')
+    .select('id, nombre')
+    .eq('activa', true)
+    .order('nombre');
+
   const adminAuthClient = createAdminClient().auth.admin;
   
   // Fetch users from Supabase Auth
@@ -61,5 +84,12 @@ export default async function UsuariosPage() {
     return a.name.localeCompare(b.name);
   });
 
-  return <UsuariosClient initialUsers={formattedUsers} />;
+  return (
+    <UsuariosClient
+      initialUsers={formattedUsers}
+      instituciones={instituciones || []}
+      currentUserRole={currentUserRole}
+      currentUserSede={currentUserSede}
+    />
+  );
 }
