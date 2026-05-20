@@ -92,6 +92,26 @@ export default async function ExpedientesPage({
 
   const supabase = await createClient();
 
+  // Get logged-in user details to filter by institution
+  const { data: { user } } = await supabase.auth.getUser();
+  const userMetadata = user?.user_metadata || {};
+  const role = userMetadata.role ? userMetadata.role.toLowerCase() : 'especialista';
+
+  let filterInstitucionId: string | null = null;
+  if (role !== 'superadmin' && userMetadata.sede) {
+    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userMetadata.sede);
+    let instQuery = supabase.from('instituciones').select('id').eq('activa', true);
+    if (isUUID) {
+      instQuery = instQuery.eq('id', userMetadata.sede);
+    } else {
+      instQuery = instQuery.eq('nombre', userMetadata.sede);
+    }
+    const { data: inst } = await instQuery.maybeSingle();
+    if (inst) {
+      filterInstitucionId = inst.id;
+    }
+  }
+
   let query = supabase
     .from('assessments')
     .select(`
@@ -109,8 +129,15 @@ export default async function ExpedientesPage({
       ),
       appointments (
         status
+      ),
+      instituciones (
+        nombre
       )
     `, { count: 'exact' });
+
+  if (filterInstitucionId) {
+    query = query.eq('institucion_id', filterInstitucionId);
+  }
 
   if (riskFilter) {
     query = query.eq('risk_level', riskFilter);
@@ -261,7 +288,9 @@ export default async function ExpedientesPage({
                     </td>
                     <td className="px-6 py-4 text-sm text-slate-700">{formatDate(assessment.conducted_at)}</td>
                     <td className="px-6 py-4 text-sm text-slate-700">{child?.meses_edad || '-'}m</td>
-                    <td className="px-6 py-4 text-sm text-slate-700">{assessment.sede || 'Central'}</td>
+                    <td className="px-6 py-4 text-sm text-slate-700">
+                      {(assessment.instituciones as any)?.nombre || assessment.sede || 'Central'}
+                    </td>
                     <td className="px-6 py-4 text-sm text-slate-900 text-center font-medium">
                       {assessment.total_score !== null ? `${assessment.total_score}/20` : '-'}
                     </td>

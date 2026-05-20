@@ -26,6 +26,32 @@ export default async function UsuariosPage() {
     .eq('activa', true)
     .order('nombre');
 
+  // Resolve Sede / Institution ID if coordinator or not superadmin
+  let userSedeName: string | null = null;
+  let userSedeId: string | null = null;
+  if (currentUserRole !== 'superadmin' && currentUserSede) {
+    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(currentUserSede);
+    let instQuery = adminSupabase.from('instituciones').select('id, nombre').eq('activa', true);
+    if (isUUID) {
+      instQuery = instQuery.eq('id', currentUserSede);
+    } else {
+      instQuery = instQuery.eq('nombre', currentUserSede);
+    }
+    const { data: inst } = await instQuery.maybeSingle();
+    if (inst) {
+      userSedeId = inst.id;
+      userSedeName = inst.nombre;
+    }
+  }
+
+  // Filter active instituciones if coordinator
+  let filteredInstituciones = instituciones || [];
+  if (currentUserRole === 'coordinador' && (userSedeId || userSedeName)) {
+    filteredInstituciones = filteredInstituciones.filter(
+      (inst) => inst.id === userSedeId || inst.nombre === userSedeName
+    );
+  }
+
   const adminAuthClient = createAdminClient().auth.admin;
   
   // Fetch users from Supabase Auth
@@ -34,13 +60,13 @@ export default async function UsuariosPage() {
   let formattedUsers: any[] = [];
   
   if (!error && data?.users) {
-    formattedUsers = data.users.map((user) => {
-      const meta = user.user_metadata || {};
-      const identities = user.identities || [];
+    formattedUsers = data.users.map((userObj) => {
+      const meta = userObj.user_metadata || {};
+      const identities = userObj.identities || [];
       const isGoogle = identities.some(id => id.provider === 'google');
       
       // Formatting Last Access
-      const lastAccessDate = user.last_sign_in_at ? new Date(user.last_sign_in_at) : null;
+      const lastAccessDate = userObj.last_sign_in_at ? new Date(userObj.last_sign_in_at) : null;
       let lastAccessStr = 'Nunca';
       
       if (lastAccessDate) {
@@ -57,12 +83,12 @@ export default async function UsuariosPage() {
         }
       }
 
-      const status = user.banned_until ? 'Inactivo' : (meta.status || (user.confirmed_at ? 'Activo' : 'Pendiente'));
+      const status = userObj.banned_until ? 'Inactivo' : (meta.status || (userObj.confirmed_at ? 'Activo' : 'Pendiente'));
 
       return {
-        id: user.id,
-        name: meta.full_name || user.email?.split('@')[0] || 'Desconocido',
-        email: user.email || '',
+        id: userObj.id,
+        name: meta.full_name || userObj.email?.split('@')[0] || 'Desconocido',
+        email: userObj.email || '',
         role: meta.role || (isGoogle ? 'Usuario Google' : 'Usuario'),
         sede: meta.sede || 'No asignada',
         status: status,
@@ -71,6 +97,15 @@ export default async function UsuariosPage() {
         avatar: meta.avatar_url || ''
       };
     });
+
+    // If coordinator, filter user list by their sede
+    if (currentUserRole === 'coordinador') {
+      formattedUsers = formattedUsers.filter((u) => {
+        if (u.id === user?.id) return true; // Always show self
+        const userSede = u.sede;
+        return userSede === userSedeId || userSede === userSedeName;
+      });
+    }
   } else {
     console.error("Error fetching users:", error);
   }
@@ -87,9 +122,9 @@ export default async function UsuariosPage() {
   return (
     <UsuariosClient
       initialUsers={formattedUsers}
-      instituciones={instituciones || []}
+      instituciones={filteredInstituciones}
       currentUserRole={currentUserRole}
-      currentUserSede={currentUserSede}
+      currentUserSede={userSedeName || currentUserSede}
     />
   );
 }

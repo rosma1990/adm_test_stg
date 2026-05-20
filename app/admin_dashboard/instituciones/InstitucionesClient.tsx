@@ -13,6 +13,7 @@ interface Institucion {
   facebook: string | null;
   instagram: string | null;
   youtube: string | null;
+  web_site: string | null;
   latitud: number | null;
   longitud: number | null;
   activa: boolean;
@@ -21,7 +22,7 @@ interface Institucion {
 }
 
 const PAGE_SIZE = 5;
-const EMPTY_FORM = { nombre: '', direccion: '', telefono: '', email: '', facebook: '', instagram: '', youtube: '', latitud: '', longitud: '' };
+const EMPTY_FORM = { nombre: '', direccion: '', telefono: '', email: '', facebook: '', instagram: '', youtube: '', web_site: '', latitud: '', longitud: '' };
 
 export default function InstitucionesClient() {
   const supabase = createClient();
@@ -76,7 +77,7 @@ export default function InstitucionesClient() {
     setForm({
       nombre: inst.nombre || '', direccion: inst.direccion || '', telefono: inst.telefono || '',
       email: inst.email || '', facebook: inst.facebook || '', instagram: inst.instagram || '',
-      youtube: inst.youtube || '', latitud: inst.latitud?.toString() || '', longitud: inst.longitud?.toString() || '',
+      youtube: inst.youtube || '', web_site: inst.web_site || '', latitud: inst.latitud?.toString() || '', longitud: inst.longitud?.toString() || '',
     });
     setLogoPreview(inst.logo_url || null);
     setExistingLogoUrl(inst.logo_url || null);
@@ -117,7 +118,7 @@ export default function InstitucionesClient() {
       const payload = {
         nombre: form.nombre.trim(), direccion: form.direccion.trim() || null, telefono: form.telefono.trim() || null,
         email: form.email.trim() || null, facebook: form.facebook.trim() || null, instagram: form.instagram.trim() || null,
-        youtube: form.youtube.trim() || null, latitud: form.latitud ? parseFloat(form.latitud) : null,
+        youtube: form.youtube.trim() || null, web_site: form.web_site.trim() || null, latitud: form.latitud ? parseFloat(form.latitud) : null,
         longitud: form.longitud ? parseFloat(form.longitud) : null, logo_url: logoUrl,
       };
 
@@ -325,6 +326,20 @@ export default function InstitucionesClient() {
                           <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">mail</span>
                           <input name="email" value={form.email} onChange={handleChange} className={`${inputCls} !pl-10`} placeholder="contacto@institucion.com" type="email" />
                         </div>
+                      </div>
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <label className="font-label-md text-label-md text-on-surface">Sitio Web</label>
+                      <div className="relative">
+                        <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">language</span>
+                        <input
+                          name="web_site"
+                          value={form.web_site}
+                          onChange={handleChange}
+                          className={`${inputCls} !pl-10`}
+                          placeholder="https://institucion.com"
+                          type="url"
+                        />
                       </div>
                     </div>
                   </div>

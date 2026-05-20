@@ -1,5 +1,6 @@
 import React from 'react';
 import { createClient } from '@/lib/utils/supabase/server';
+import { normalizeRole } from '@/lib/roles';
 import CitasClient from './CitasClient';
 
 export default async function CitasPage({
@@ -23,13 +24,34 @@ export default async function CitasPage({
 
   const supabase = await createClient();
 
-  const { data: rawAppointments, error } = await supabase
+  // Get logged-in user details to filter by institution
+  const { data: { user } } = await supabase.auth.getUser();
+  const userMetadata = user?.user_metadata || {};
+  const userRole = normalizeRole(userMetadata.role);
+
+  let filterInstitucionId: string | null = null;
+  if (userRole !== 'superadmin' && userMetadata.sede) {
+    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userMetadata.sede);
+    let instQuery = supabase.from('instituciones').select('id').eq('activa', true);
+    if (isUUID) {
+      instQuery = instQuery.eq('id', userMetadata.sede);
+    } else {
+      instQuery = instQuery.eq('nombre', userMetadata.sede);
+    }
+    const { data: inst } = await instQuery.maybeSingle();
+    if (inst) {
+      filterInstitucionId = inst.id;
+    }
+  }
+
+  let query = supabase
     .from('appointments')
     .select(`
       id,
       appointment_datetime,
       status,
       notes,
+      institucion_id,
       assessments (
         id,
         folio_number,
@@ -45,7 +67,13 @@ export default async function CitasPage({
           )
         )
       )
-    `)
+    `);
+
+  if (filterInstitucionId) {
+    query = query.eq('institucion_id', filterInstitucionId);
+  }
+
+  const { data: rawAppointments, error } = await query
     .order('appointment_datetime', { ascending: false })
     .limit(500);
 

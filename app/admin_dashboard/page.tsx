@@ -19,44 +19,81 @@ export default async function AdminDashboardPage() {
 
   // RBAC: Check role access
   const { data: { user } } = await supabase.auth.getUser();
+  const userMetadata = user?.user_metadata || {};
+  const userRole = normalizeRole(userMetadata.role);
+
   if (user) {
-    const role = normalizeRole(user.user_metadata?.role);
-    if (!hasAccess(role, '/admin_dashboard')) {
-      redirect(getDefaultRoute(role));
+    if (!hasAccess(userRole, '/admin_dashboard')) {
+      redirect(getDefaultRoute(userRole));
     }
   }
 
+  // Resolve Sede/Institution ID if not superadmin and has a registered sede
+  let filterInstitucionId: string | null = null;
+  if (userRole !== 'superadmin' && userMetadata.sede) {
+    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userMetadata.sede);
+    let instQuery = supabase.from('instituciones').select('id').eq('activa', true);
+    if (isUUID) {
+      instQuery = instQuery.eq('id', userMetadata.sede);
+    } else {
+      instQuery = instQuery.eq('nombre', userMetadata.sede);
+    }
+    const { data: inst } = await instQuery.maybeSingle();
+    if (inst) {
+      filterInstitucionId = inst.id;
+    }
+  }
 
   // 1. Total Tests
-  const { count: totalTests } = await supabase
+  let totalTestsQuery = supabase
     .from('assessments')
     .select('*', { count: 'exact', head: true });
+  if (filterInstitucionId) {
+    totalTestsQuery = totalTestsQuery.eq('institucion_id', filterInstitucionId);
+  }
+  const { count: totalTests } = await totalTestsQuery;
 
   // 2. Tests este mes
   const startOfMonth = new Date();
   startOfMonth.setDate(1);
   startOfMonth.setHours(0, 0, 0, 0);
-  const { count: testsThisMonth } = await supabase
+  let testsThisMonthQuery = supabase
     .from('assessments')
     .select('*', { count: 'exact', head: true })
     .gte('created_at', startOfMonth.toISOString());
+  if (filterInstitucionId) {
+    testsThisMonthQuery = testsThisMonthQuery.eq('institucion_id', filterInstitucionId);
+  }
+  const { count: testsThisMonth } = await testsThisMonthQuery;
 
   // 3. Posibles positivos (high and medium risk)
-  const { count: posiblesPositivos } = await supabase
+  let posiblesPositivosQuery = supabase
     .from('assessments')
     .select('*', { count: 'exact', head: true })
     .in('risk_level', ['high', 'medium']);
+  if (filterInstitucionId) {
+    posiblesPositivosQuery = posiblesPositivosQuery.eq('institucion_id', filterInstitucionId);
+  }
+  const { count: posiblesPositivos } = await posiblesPositivosQuery;
 
   // 4. Posibles negativos (low risk)
-  const { count: posiblesNegativos } = await supabase
+  let posiblesNegativosQuery = supabase
     .from('assessments')
     .select('*', { count: 'exact', head: true })
     .eq('risk_level', 'low');
+  if (filterInstitucionId) {
+    posiblesNegativosQuery = posiblesNegativosQuery.eq('institucion_id', filterInstitucionId);
+  }
+  const { count: posiblesNegativos } = await posiblesNegativosQuery;
 
   // Fetch all assessments for charts
-  const { data: assessments } = await supabase
+  let assessmentsQuery = supabase
     .from('assessments')
     .select('created_at, risk_level, total_score');
+  if (filterInstitucionId) {
+    assessmentsQuery = assessmentsQuery.eq('institucion_id', filterInstitucionId);
+  }
+  const { data: assessments } = await assessmentsQuery;
 
   // Process data for Donut Chart
   const dist = { high: 0, medium: 0, low: 0 };
@@ -88,7 +125,7 @@ export default async function AdminDashboardPage() {
   const barData = months.map(m => ({ name: m, value: barDataMap.get(m) || 0 }));
 
   // 5. Recent Activity Table
-  const { data: recentActivity } = await supabase
+  let recentActivityQuery = supabase
     .from('assessments')
     .select(`
       id,
@@ -97,10 +134,17 @@ export default async function AdminDashboardPage() {
       total_score,
       children (
         nombre
+      ),
+      instituciones (
+        nombre
       )
     `)
     .order('created_at', { ascending: false })
     .limit(5);
+  if (filterInstitucionId) {
+    recentActivityQuery = recentActivityQuery.eq('institucion_id', filterInstitucionId);
+  }
+  const { data: recentActivity } = await recentActivityQuery;
 
   return (
     <div className="max-w-container-max mx-auto space-y-xl">
@@ -295,7 +339,7 @@ export default async function AdminDashboardPage() {
                         {formatDate(activity.created_at)}
                       </td>
                       <td className="p-4 font-body-sm text-body-sm text-on-surface-variant">
-                        Sede Central
+                        {(activity.instituciones as any)?.nombre || activity.sede || 'Central'}
                       </td>
                       <td className="p-4">
                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${badgeBg} ${badgeText} font-label-xs text-label-xs`}>

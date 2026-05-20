@@ -19,6 +19,13 @@ function getStatusContent(status: string | null) {
           Pendiente
         </div>
       );
+    case 'assigned':
+      return (
+        <div className="flex items-center gap-1.5 text-blue-600 dark:text-blue-400 font-label-xs text-label-xs">
+          <span className="material-symbols-outlined text-[16px]">assignment_turned_in</span>
+          Asignada
+        </div>
+      );
     case 'cancelled':
       return (
         <div className="flex items-center gap-1.5 text-red-600 dark:text-red-400 font-label-xs text-label-xs">
@@ -303,6 +310,7 @@ export default function CitasClient({
                     let bgClass = "bg-slate-100 border-slate-200 text-slate-800";
                     if (appt.status === 'confirmed') bgClass = "bg-emerald-100 border-emerald-200 text-emerald-800";
                     else if (appt.status === 'pending') bgClass = "bg-amber-100 border-amber-200 text-amber-800";
+                    else if (appt.status === 'assigned') bgClass = "bg-blue-100 border-blue-200 text-blue-800";
                     else if (appt.status === 'cancelled') bgClass = "bg-red-100 border-red-200 text-red-800 opacity-70";
                     
                     return (

@@ -31,6 +31,38 @@ export async function createUser(formData: FormData) {
     status: 'Activo',
   };
 
+  const supabase = await createClient();
+  const { data: { user: caller } } = await supabase.auth.getUser();
+  if (!caller) {
+    return { success: false, error: 'No autorizado' };
+  }
+  const callerMetadata = caller.user_metadata || {};
+  const callerRole = callerMetadata.role ? callerMetadata.role.toLowerCase() : 'especialista';
+  const callerSede = callerMetadata.sede || '';
+
+  if (callerRole === 'coordinador') {
+    const requestedRole = rawData.role?.toLowerCase();
+    if (requestedRole === 'superadmin') {
+      return { success: false, error: 'Un coordinador no puede crear administradores globales' };
+    }
+    
+    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(callerSede);
+    let instQuery = supabase.from('instituciones').select('id, nombre').eq('activa', true);
+    if (isUUID) {
+      instQuery = instQuery.eq('id', callerSede);
+    } else {
+      instQuery = instQuery.eq('nombre', callerSede);
+    }
+    const { data: inst } = await instQuery.maybeSingle();
+    if (inst) {
+      if (rawData.sede !== inst.id && rawData.sede !== inst.nombre) {
+        return { success: false, error: 'Un coordinador solo puede crear usuarios para su propia sede' };
+      }
+    } else {
+      return { success: false, error: 'La sede del coordinador no se pudo verificar' };
+    }
+  }
+
   try {
     const { data, error } = await adminAuthClient.createUser({
       email,
@@ -83,6 +115,48 @@ export async function updateUser(userId: string, formData: FormData) {
       sede: formData.get('sede') as string,
     }
   };
+
+  const supabase = await createClient();
+  const { data: { user: caller } } = await supabase.auth.getUser();
+  if (!caller) {
+    return { success: false, error: 'No autorizado' };
+  }
+  const callerMetadata = caller.user_metadata || {};
+  const callerRole = callerMetadata.role ? callerMetadata.role.toLowerCase() : 'especialista';
+  const callerSede = callerMetadata.sede || '';
+
+  if (callerRole === 'coordinador') {
+    const requestedRole = updates.user_metadata.role?.toLowerCase();
+    if (requestedRole === 'superadmin') {
+      return { success: false, error: 'Un coordinador no puede promover a un administrador global' };
+    }
+
+    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(callerSede);
+    let instQuery = supabase.from('instituciones').select('id, nombre').eq('activa', true);
+    if (isUUID) {
+      instQuery = instQuery.eq('id', callerSede);
+    } else {
+      instQuery = instQuery.eq('nombre', callerSede);
+    }
+    const { data: inst } = await instQuery.maybeSingle();
+    if (inst) {
+      if (updates.user_metadata.sede !== inst.id && updates.user_metadata.sede !== inst.nombre) {
+        return { success: false, error: 'Un coordinador solo puede actualizar usuarios para su propia sede' };
+      }
+
+      // Check if target user belongs to caller's sede
+      const { data: targetUser, error: targetError } = await adminAuthClient.getUserById(userId);
+      if (targetError || !targetUser) {
+        return { success: false, error: 'Usuario no encontrado' };
+      }
+      const targetUserSede = targetUser.user.user_metadata?.sede;
+      if (targetUserSede !== inst.id && targetUserSede !== inst.nombre && targetUser.user.id !== caller.id) {
+        return { success: false, error: 'No tienes permiso para modificar usuarios de otras sedes' };
+      }
+    } else {
+      return { success: false, error: 'La sede del coordinador no se pudo verificar' };
+    }
+  }
 
   if (password && password.trim() !== '') {
     updates.password = password;
@@ -147,6 +221,38 @@ export async function toggleUserStatus(userId: string, currentStatus: string) {
       status: newStatus,
     }
   };
+
+  const supabase = await createClient();
+  const { data: { user: caller } } = await supabase.auth.getUser();
+  if (!caller) {
+    return { success: false, error: 'No autorizado' };
+  }
+  const callerMetadata = caller.user_metadata || {};
+  const callerRole = callerMetadata.role ? callerMetadata.role.toLowerCase() : 'especialista';
+  const callerSede = callerMetadata.sede || '';
+
+  if (callerRole === 'coordinador') {
+    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(callerSede);
+    let instQuery = supabase.from('instituciones').select('id, nombre').eq('activa', true);
+    if (isUUID) {
+      instQuery = instQuery.eq('id', callerSede);
+    } else {
+      instQuery = instQuery.eq('nombre', callerSede);
+    }
+    const { data: inst } = await instQuery.maybeSingle();
+    if (inst) {
+      const { data: targetUser, error: targetError } = await adminAuthClient.getUserById(userId);
+      if (targetError || !targetUser) {
+        return { success: false, error: 'Usuario no encontrado' };
+      }
+      const targetUserSede = targetUser.user.user_metadata?.sede;
+      if (targetUserSede !== inst.id && targetUserSede !== inst.nombre && targetUser.user.id !== caller.id) {
+        return { success: false, error: 'No tienes permiso para modificar usuarios de otras sedes' };
+      }
+    } else {
+      return { success: false, error: 'La sede del coordinador no se pudo verificar' };
+    }
+  }
 
   if (newStatus === 'Inactivo') {
     updates.ban_duration = '876000h';

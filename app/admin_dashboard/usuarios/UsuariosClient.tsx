@@ -464,7 +464,9 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
                           className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm outline-none bg-white appearance-none text-slate-800"
                         >
                           <option value="">Selecciona un rol</option>
-                          <option value="Superadmin">Superadmin</option>
+                          {currentUserRole !== 'coordinador' && (
+                            <option value="Superadmin">Superadmin</option>
+                          )}
                           <option value="Coordinador">Coordinador</option>
                           <option value="Especialista">Especialista</option>
                         </select>
