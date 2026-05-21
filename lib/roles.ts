@@ -24,6 +24,7 @@ const ALL_ROUTES: RouteEntry[] = [
   { path: '/admin_dashboard/citas',         label: 'Citas',          icon: 'event' },
   { path: '/admin_dashboard/reportes',      label: 'Reportes',       icon: 'analytics' },
   { path: '/admin_dashboard/usuarios',      label: 'Usuarios',       icon: 'group' },
+  { path: '/admin_dashboard/horarios',      label: 'Horarios',       icon: 'schedule' },
   { path: '/admin_dashboard/seguridad',     label: 'Seguridad',      icon: 'security' },
   { path: '/admin_dashboard/instituciones', label: 'Instituciones',  icon: 'location_on' },
 ];
@@ -40,6 +41,7 @@ const ROLE_PERMISSIONS: Record<UserRole, string[]> = {
     '/admin_dashboard/citas',
     '/admin_dashboard/reportes',
     '/admin_dashboard/usuarios',
+    '/admin_dashboard/horarios',
   ],
   especialista: [
     '/admin_dashboard/expedientes',

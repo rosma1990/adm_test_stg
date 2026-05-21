@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AGA Admin - Configuración de Horarios</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary-container": "#c696fd",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d8dadc",
+                        "on-primary-container": "#fdfcff",
+                        "on-tertiary-container": "#fdfcff",
+                        "on-secondary-fixed": "#2b0053",
+                        "surface-variant": "#e0e3e5",
+                        "secondary": "#7548a9",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "error": "#ba1a1a",
+                        "background": "#f7f9fb",
+                        "on-secondary-container": "#542687",
+                        "surface-container-highest": "#e0e3e5",
+                        "secondary-fixed": "#efdbff",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "surface-tint": "#0061a5",
+                        "primary-container": "#2b78bf",
+                        "outline": "#717782",
+                        "on-secondary-fixed-variant": "#5c2e8f",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#001c37",
+                        "on-primary-fixed-variant": "#00497e",
+                        "primary": "#005ea1",
+                        "inverse-primary": "#a0caff",
+                        "primary-fixed-dim": "#a0caff",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "inverse-surface": "#2d3133",
+                        "tertiary": "#4d5d73",
+                        "tertiary-container": "#66768d",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary-fixed": "#d3e4fe",
+                        "surface": "#f7f9fb",
+                        "secondary-fixed-dim": "#dbb8ff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "outline-variant": "#c1c7d2",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#191c1e",
+                        "primary-fixed": "#d2e4ff",
+                        "on-surface-variant": "#414751"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "0.5rem",
+                        "xl": "2rem",
+                        "base": "4px",
+                        "xs": "0.25rem",
+                        "md": "1rem",
+                        "lg": "1.5rem",
+                        "gutter": "1rem",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-xs": ["Inter"],
+                        "label-md": ["Inter"],
+                        "h2": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h1": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-xs": ["12px", {"lineHeight": "1", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1", "fontWeight": "500"}],
+                        "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "h1": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid #E2E8F0;
+        }
+        .day-toggle:checked + label {
+            background-color: #005ea1;
+            color: white;
+            border-color: #005ea1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-surface-container-lowest dark:bg-inverse-surface shadow-sm border-r border-outline-variant flex flex-col py-lg px-md z-50">
+<div class="mb-xl px-sm">
+<h2 class="font-h2 text-h2 font-bold text-primary dark:text-inverse-primary">AGA</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Administración</p>
+</div>
+<nav class="flex-1 space-y-base">
+<a class="flex items-center gap-md p-md rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+<span class="font-label-md text-label-md">Expedientes</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-xl text-primary font-bold border-r-4 border-primary bg-primary-container/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+<span class="font-label-md text-label-md">Citas</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Usuarios</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-label-md text-label-md">Reportes</span>
+</a>
+<a class="flex items-center gap-md p-md rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span class="font-label-md text-label-md">Sedes</span>
+</a>
+</nav>
+<div class="mt-auto p-md border-t border-outline-variant flex items-center gap-md">
+<img class="w-10 h-10 rounded-full border-2 border-primary-container" data-alt="A professional headshot of a female administrator in a modern office setting. She is wearing a soft blue blazer, conveying leadership and empathy. The lighting is bright and clean, typical of a professional medical or educational facility environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGdWRpR_t2Zh1kSBi21aN0zMWzJR6J9tn3rOj2RjUFnIhVEGJtZliuOtp0tqM60dvMirn5SnhX5SG5DLASDiMq8IJbdAdTB0_WxFQzcDqI2Y8sxpCQ1I8p9KBd-9du2c8p6Wq7QpbUweuidk9JoRLZK41YDzCTsRYW_6WfOQxX2xQMAB0p3Q1Flqi1SonE7LU_PEiWmFe6pdoR73wEtmLlEu9RMc3z9ptzrZ4qtJ_ZbZDSeTZdWZQeaYi6z3AeYrOUkxJ2QaiccUBs"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Dr. Elena Gómez</span>
+<span class="text-xs text-on-surface-variant">Directora Médica</span>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] h-16 bg-surface dark:bg-surface-dim border-b border-outline-variant flex justify-between items-center px-xl z-40">
+<div class="flex items-center gap-xl">
+<h3 class="font-h3 text-h3 font-semibold text-primary dark:text-inverse-primary">AGA Admin</h3>
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-body-sm focus:ring-2 focus:ring-primary/20" placeholder="Buscar especialista, cita o paciente..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<button class="relative p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[280px] pt-16 min-h-screen p-xl">
+<div class="max-w-container-max mx-auto">
+<!-- Page Header -->
+<div class="flex items-end justify-between mb-xl">
+<div>
+<nav class="flex gap-2 text-xs text-on-surface-variant mb-2">
+<span>Configuración</span>
+<span>/</span>
+<span class="text-primary font-medium">Horarios de Atención</span>
+</nav>
+<h1 class="font-h1 text-h1 text-on-surface">Configuración de Horarios</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-sm">Define la disponibilidad semanal para las consultas y terapias especializadas.</p>
+</div>
+<div class="flex gap-md">
+<button class="px-lg py-sm border border-outline text-primary font-label-md rounded-xl hover:bg-primary/5 transition-all">
+                        Restablecer
+                    </button>
+<button class="px-xl py-sm bg-primary text-on-primary font-label-md rounded-xl shadow-sm hover:bg-primary-container transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="save">save</span>
+                        Guardar Cambios
+                    </button>
+</div>
+</div>
+<!-- Dashboard Layout (Asymmetric Bento) -->
+<div class="grid grid-cols-12 gap-lg">
+<!-- Main Form Section -->
+<div class="col-span-12 lg:col-span-8 space-y-lg">
+<!-- Selection of Specialist (Contextual Card) -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-lg">
+<div class="w-16 h-16 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-4xl" data-icon="medical_information" data-weight="fill">medical_information</span>
+</div>
+<div>
+<h3 class="font-h3 text-h3 text-on-surface">Especialista Seleccionado</h3>
+<p class="text-body-sm text-on-surface-variant">Dra. Claudia Méndez - Psicología Infantil</p>
+</div>
+</div>
+<button class="text-primary font-label-md hover:underline flex items-center gap-1">
+                            Cambiar Especialista
+                            <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Work Days Definition -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant">
+<h2 class="font-h3 text-h3 text-on-surface mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="calendar_today">calendar_today</span>
+                            Definir Días Laborales
+                        </h2>
+<p class="text-body-sm text-on-surface-variant mb-xl">Selecciona los días que el especialista estará disponible en la clínica.</p>
+<div class="flex flex-wrap gap-md">
+<input checked="" class="hidden day-toggle" id="lun" type="checkbox"/>
+<label class="w-14 h-14 rounded-xl border border-outline-variant flex flex-col items-center justify-center cursor-pointer transition-all hover:border-primary font-label-md" for="lun">
+<span class="text-xs uppercase opacity-60">Lun</span>
+</label>
+<input checked="" class="hidden day-toggle" id="mar" type="checkbox"/>
+<label class="w-14 h-14 rounded-xl border border-outline-variant flex flex-col items-center justify-center cursor-pointer transition-all hover:border-primary font-label-md" for="mar">
+<span class="text-xs uppercase opacity-60">Mar</span>
+</label>
+<input checked="" class="hidden day-toggle" id="mie" type="checkbox"/>
+<label class="w-14 h-14 rounded-xl border border-outline-variant flex flex-col items-center justify-center cursor-pointer transition-all hover:border-primary font-label-md" for="mie">
+<span class="text-xs uppercase opacity-60">Mié</span>
+</label>
+<input checked="" class="hidden day-toggle" id="jue" type="checkbox"/>
+<label class="w-14 h-14 rounded-xl border border-outline-variant flex flex-col items-center justify-center cursor-pointer transition-all hover:border-primary font-label-md" for="jue">
+<span class="text-xs uppercase opacity-60">Jue</span>
+</label>
+<input checked="" class="hidden day-toggle" id="vie" type="checkbox"/>
+<label class="w-14 h-14 rounded-xl border border-outline-variant flex flex-col items-center justify-center cursor-pointer transition-all hover:border-primary font-label-md" for="vie">
+<span class="text-xs uppercase opacity-60">Vie</span>
+</label>
+<input class="hidden day-toggle" id="sab" type="checkbox"/>
+<label class="w-14 h-14 rounded-xl border border-outline-variant flex flex-col items-center justify-center cursor-pointer transition-all hover:border-primary font-label-md" for="sab">
+<span class="text-xs uppercase opacity-60">Sáb</span>
+</label>
+<input class="hidden day-toggle" id="dom" type="checkbox"/>
+<label class="w-14 h-14 rounded-xl border border-outline-variant flex flex-col items-center justify-center cursor-pointer transition-all hover:border-primary font-label-md" for="dom">
+<span class="text-xs uppercase opacity-60">Dom</span>
+</label>
+</div>
+</div>
+<!-- Time Ranges Section -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant">
+<div class="flex justify-between items-center mb-lg">
+<h2 class="font-h3 text-h3 text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="schedule">schedule</span>
+                                Rangos de Horario
+                            </h2>
+<span class="text-xs text-on-surface-variant italic">Aplicar el mismo horario a todos los días seleccionados</span>
+</div>
+<div class="space-y-md">
+<!-- Time Slot 1 -->
+<div class="flex items-center gap-lg p-md bg-surface-container-low rounded-xl group relative overflow-hidden">
+<div class="absolute left-0 top-0 h-full w-1 bg-primary"></div>
+<div class="flex flex-col gap-1 flex-1">
+<label class="text-xs font-bold text-primary uppercase">Bloque de Mañana</label>
+<div class="flex items-center gap-md">
+<div class="flex-1">
+<input class="w-full bg-white border-outline-variant rounded-lg font-label-md text-on-surface" type="time" value="08:00"/>
+</div>
+<span class="text-on-surface-variant font-bold">a</span>
+<div class="flex-1">
+<input class="w-full bg-white border-outline-variant rounded-lg font-label-md text-on-surface" type="time" value="12:00"/>
+</div>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-error hover:bg-error/10 transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+<!-- Time Slot 2 -->
+<div class="flex items-center gap-lg p-md bg-surface-container-low rounded-xl group relative overflow-hidden">
+<div class="absolute left-0 top-0 h-full w-1 bg-secondary"></div>
+<div class="flex flex-col gap-1 flex-1">
+<label class="text-xs font-bold text-secondary uppercase">Bloque de Tarde</label>
+<div class="flex items-center gap-md">
+<div class="flex-1">
+<input class="w-full bg-white border-outline-variant rounded-lg font-label-md text-on-surface" type="time" value="14:00"/>
+</div>
+<span class="text-on-surface-variant font-bold">a</span>
+<div class="flex-1">
+<input class="w-full bg-white border-outline-variant rounded-lg font-label-md text-on-surface" type="time" value="17:00"/>
+</div>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-error hover:bg-error/10 transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+<!-- Add Slot Action -->
+<button class="w-full py-md border-2 border-dashed border-outline-variant rounded-xl text-on-surface-variant hover:border-primary hover:text-primary transition-all flex items-center justify-center gap-2 group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="add_circle">add_circle</span>
+<span class="font-label-md">Agregar nuevo bloque de horario</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Sidebar Preview Section -->
+<div class="col-span-12 lg:col-span-4 space-y-lg">
+<!-- Mini Calendar Preview -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+<div class="bg-primary p-md text-on-primary">
+<h3 class="font-label-md text-label-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+                                Vista Previa Semanal
+                            </h3>
+</div>
+<div class="p-lg">
+<div class="space-y-md">
+<!-- Preview Rows -->
+<div class="flex gap-md">
+<div class="w-10 text-xs font-bold text-on-surface-variant pt-1">Lun</div>
+<div class="flex-1 space-y-1">
+<div class="h-6 bg-primary/20 rounded-full flex items-center px-3">
+<span class="text-[10px] font-bold text-primary">08:00 - 12:00</span>
+</div>
+<div class="h-6 bg-secondary/20 rounded-full flex items-center px-3">
+<span class="text-[10px] font-bold text-secondary">14:00 - 17:00</span>
+</div>
+</div>
+</div>
+<div class="flex gap-md">
+<div class="w-10 text-xs font-bold text-on-surface-variant pt-1">Mar</div>
+<div class="flex-1 space-y-1">
+<div class="h-6 bg-primary/20 rounded-full flex items-center px-3">
+<span class="text-[10px] font-bold text-primary">08:00 - 12:00</span>
+</div>
+<div class="h-6 bg-secondary/20 rounded-full flex items-center px-3">
+<span class="text-[10px] font-bold text-secondary">14:00 - 17:00</span>
+</div>
+</div>
+</div>
+<div class="flex gap-md opacity-40">
+<div class="w-10 text-xs font-bold text-on-surface-variant pt-1">Sáb</div>
+<div class="flex-1">
+<div class="h-6 border-2 border-dashed border-outline-variant rounded-full flex items-center justify-center">
+<span class="text-[10px] font-medium text-on-surface-variant">Sin atención</span>
+</div>
+</div>
+</div>
+<div class="flex gap-md opacity-40">
+<div class="w-10 text-xs font-bold text-on-surface-variant pt-1">Dom</div>
+<div class="flex-1">
+<div class="h-6 border-2 border-dashed border-outline-variant rounded-full flex items-center justify-center">
+<span class="text-[10px] font-medium text-on-surface-variant">Sin atención</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-md bg-surface-container-low border-t border-outline-variant">
+<p class="text-[11px] text-on-surface-variant leading-tight">
+<span class="font-bold text-primary">Nota:</span> Estos horarios serán visibles para los recepcionistas y padres de familia al agendar citas online.
+                            </p>
+</div>
+</div>
+<!-- Informational Banner -->
+<div class="bg-tertiary-container/10 p-lg rounded-xl border border-tertiary/20 flex flex-col gap-md">
+<div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+</div>
+<h4 class="font-label-md text-label-md font-bold text-tertiary">¿Necesitas horarios excepcionales?</h4>
+<p class="text-xs text-on-surface-variant">Para configurar días festivos o ausencias temporales del especialista, utiliza la pestaña de <strong>"Excepciones de Calendario"</strong>.</p>
+<a class="text-xs font-bold text-primary hover:underline flex items-center gap-1" href="#">
+                            Ir a Excepciones
+                            <span class="material-symbols-outlined text-xs" data-icon="open_in_new">open_in_new</span>
+</a>
+</div>
+<!-- Activity Log (Micro-component) -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant">
+<h4 class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-md">Última Modificación</h4>
+<div class="flex gap-md">
+<img class="w-8 h-8 rounded-full" data-alt="Small avatar of a male user in a dark sweater, part of a professional dashboard activity feed. The background is a clean white office setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNvdQ04IAmofdi_ls2fot62vWv1xCbocBuWuJTYZj8_1GwAOrQivV80c3Nc7urhlGp3ndbaGYeEAO7x9-FEHOoNlgLhhfuzMlwwN6fXZTTucWIiH7kqRb_FVJRfaYFbdapPjqqICpw9Vzti2_0DDmnZbB7BR1dpGYt3VSzz4QD5TDW2cZDcw-wsnQ2_qoPoLLRaiJDf768a0aaSZisxKuA_FdmwIqfOrD56-Cnap0jX4NarZ2_V3iKiiQRNr00_sx1QDLon9IackaK"/>
+<div>
+<p class="text-xs font-medium text-on-surface">Ricardo Soto</p>
+<p class="text-[10px] text-on-surface-variant">Hace 2 días • 15:42</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('.day-toggle').forEach(toggle => {
+            toggle.addEventListener('change', (e) => {
+                const label = e.target.nextElementSibling;
+                if(e.target.checked) {
+                    label.classList.add('scale-105');
+                    setTimeout(() => label.classList.remove('scale-105'), 150);
+                }
+            });
+        });
+
+        // Add dummy slot functionality
+        document.querySelector('button.group').addEventListener('click', function() {
+            alert('Esta función permitiría añadir un nuevo rango dinámicamente en la implementación completa.');
+        });
+    </script>
+</body></html>
