@@ -215,7 +215,10 @@ export default function CitasClient({
               Calendario
             </button>
           </div>
-          <button className="bg-blue-600 text-white hover:bg-blue-700 text-sm font-medium py-2.5 px-5 rounded-xl shadow-sm transition-colors flex items-center gap-2">
+          <button 
+            disabled 
+            className="bg-blue-600 text-white text-sm font-medium py-2.5 px-5 rounded-xl shadow-sm flex items-center gap-2 opacity-50 cursor-not-allowed"
+          >
             <span className="material-symbols-outlined text-[20px]">add</span>
             Nueva cita manual
           </button>

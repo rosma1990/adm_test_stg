@@ -50,19 +50,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <div className="flex items-center flex-1">
             {/* Spacer for mobile hamburger button */}
             <div className="w-12 md:hidden"></div>
-            <div className="relative w-full max-w-xs md:w-64 md:mr-4">
-              <span className="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400">search</span>
-              <input className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-DEFAULT bg-slate-50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary text-sm transition-all text-on-surface" placeholder="Buscar..." type="text" />
-            </div>
           </div>
           <div className="flex items-center space-x-2 md:space-x-4">
-            <button className="text-slate-500 hover:bg-slate-50 hover:text-blue-600 transition-colors p-2 rounded-full cursor-pointer active:opacity-80 relative">
-              <span className="material-symbols-outlined">notifications</span>
-              <span className="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
-            </button>
-            <button className="text-slate-500 hover:bg-slate-50 hover:text-blue-600 transition-colors px-3 py-1.5 rounded-DEFAULT border border-slate-200 cursor-pointer active:opacity-80 hidden sm:block">
-              Settings
-            </button>
             <div className="w-8 h-8 rounded-full bg-primary-fixed-dim overflow-hidden border border-slate-200 cursor-pointer flex items-center justify-center flex-shrink-0">
               {avatarUrl ? (
                 <img alt="User Avatar" className="w-full h-full object-cover" src={avatarUrl} referrerPolicy="no-referrer" />

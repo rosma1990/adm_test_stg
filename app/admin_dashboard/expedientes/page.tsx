@@ -183,11 +183,11 @@ export default async function ExpedientesPage({
           <p className="text-on-surface-variant font-body-sm text-body-sm text-slate-500">Gestión y visualización del historial de evaluaciones M-CHAT-R/F.</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <button className="flex items-center gap-2 px-4 py-2 bg-white text-slate-700 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors font-medium text-sm shadow-sm">
+          <button disabled className="flex items-center gap-2 px-4 py-2 bg-white text-slate-700 border border-slate-300 rounded-lg font-medium text-sm shadow-sm opacity-50 cursor-not-allowed">
             <span className="material-symbols-outlined text-[18px]">table_chart</span>
             Exportar Excel
           </button>
-          <button className="flex items-center gap-2 px-4 py-2 bg-white text-slate-700 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors font-medium text-sm shadow-sm">
+          <button disabled className="flex items-center gap-2 px-4 py-2 bg-white text-slate-700 border border-slate-300 rounded-lg font-medium text-sm shadow-sm opacity-50 cursor-not-allowed">
             <span className="material-symbols-outlined text-[18px]">picture_as_pdf</span>
             Exportar PDF
           </button>

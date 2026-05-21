@@ -154,12 +154,6 @@ export default async function AdminDashboardPage() {
           <h2 className="font-h2 text-h2 text-on-surface">Dashboard General</h2>
           <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">Resumen de la actividad clínica y evaluaciones.</p>
         </div>
-        <div className="flex space-x-2">
-          <button className="px-4 py-2 bg-surface-container text-on-surface rounded-DEFAULT border border-outline-variant font-label-md text-label-md hover:bg-surface-variant transition-colors flex items-center space-x-2">
-            <span className="material-symbols-outlined text-[18px]">download</span>
-            <span>Exportar</span>
-          </button>
-        </div>
       </div>
 
       {/* KPIs Bento Grid */}

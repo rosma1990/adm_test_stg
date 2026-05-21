@@ -34,6 +34,10 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
+  // Filtering States
+  const [selectedRoleFilter, setSelectedRoleFilter] = useState<'todos' | 'superadmin' | 'coordinador' | 'especialista'>('todos');
+  const [searchTerm, setSearchTerm] = useState('');
+
   // Dropdown Action Menu
   const [dropdownOpen, setDropdownOpen] = useState<string | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -46,7 +50,7 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [role, setRole] = useState('');
-  const [sede, setSede] = useState('');
+  const [sede, setSede] = useState(currentUserRole === 'coordinador' ? currentUserSede : '');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [status, setStatus] = useState('Activo');
@@ -71,13 +75,27 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
     setPassword(pswd);
   };
 
+  const handleOpenCreate = () => {
+    setEditingUser(null);
+    setFullName('');
+    setEmail('');
+    setPhone('');
+    setRole('');
+    setSede(currentUserRole === 'coordinador' ? currentUserSede : '');
+    setUsername('');
+    setPassword('');
+    setStatus('Activo');
+    setErrorMsg('');
+    setIsModalOpen(true);
+  };
+
   const handleOpenEdit = (user: UserData) => {
     setEditingUser(user);
     setFullName(user.name);
     setEmail(user.email);
     setPhone(user.phone || '');
     setRole(user.role);
-    setSede(user.sede);
+    setSede(user.role?.toLowerCase() === 'superadmin' ? '' : user.sede);
     setUsername('');
     setPassword('');
     setStatus(user.status);
@@ -100,12 +118,14 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
     setLoading(true);
     setErrorMsg('');
 
+    const resolvedSede = role.toLowerCase() === 'superadmin' ? '' : sede;
+
     const formData = new FormData();
     formData.append('fullName', fullName);
     formData.append('email', email);
     formData.append('phone', phone);
     formData.append('role', role);
-    formData.append('sede', sede);
+    formData.append('sede', resolvedSede);
     formData.append('username', username);
     formData.append('password', password);
     formData.append('status', status);
@@ -119,7 +139,7 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
           name: fullName,
           phone: phone,
           role: role,
-          sede: sede,
+          sede: resolvedSede || 'No asignada',
           status: status
         } : u));
         closeModal();
@@ -140,7 +160,7 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
           name: result.data.user_metadata?.full_name || email,
           email: email,
           role: result.data.user_metadata?.role || role,
-          sede: result.data.user_metadata?.sede || sede,
+          sede: resolvedSede || 'No asignada',
           status: 'Activo',
           lastAccess: 'Nunca',
           avatar: result.data.user_metadata?.avatar_url || '',
@@ -169,6 +189,35 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
     setErrorMsg('');
   };
 
+  // Derive active filters
+  const filteredUsers = users.filter((user) => {
+    // 1. Search term filter (by name or email)
+    const nameLower = user.name?.toLowerCase() || '';
+    const emailLower = user.email?.toLowerCase() || '';
+    const searchLower = searchTerm.toLowerCase();
+    const matchesSearch = nameLower.includes(searchLower) || emailLower.includes(searchLower);
+
+    if (!matchesSearch) return false;
+
+    // 2. Role filter
+    if (selectedRoleFilter === 'todos') {
+      return true;
+    }
+
+    const roleLower = user.role?.toLowerCase() || '';
+    if (selectedRoleFilter === 'superadmin') {
+      return roleLower === 'superadmin' || roleLower === 'admin';
+    }
+    if (selectedRoleFilter === 'coordinador') {
+      return roleLower === 'coordinador';
+    }
+    if (selectedRoleFilter === 'especialista') {
+      return roleLower === 'especialista';
+    }
+
+    return true;
+  });
+
   return (
     <div className="p-xl max-w-container-max mx-auto relative">
       {/* Page Header */}
@@ -178,7 +227,7 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
           <p className="font-body-sm text-body-sm text-slate-500">Administra los usuarios y niveles de acceso de la institución.</p>
         </div>
         <button 
-          onClick={() => { setEditingUser(null); setIsModalOpen(true); }}
+          onClick={handleOpenCreate}
           className="bg-primary hover:bg-primary-container text-white px-lg py-2.5 rounded-xl font-label-md flex items-center gap-2 transition-all shadow-md active:scale-95"
         >
           <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: "'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>person_add</span>
@@ -190,20 +239,58 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
       <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-md mb-lg">
         <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
           <div className="flex p-1 bg-slate-100 rounded-lg w-full md:w-auto overflow-x-auto">
-            <button className="px-lg py-2 text-sm font-semibold bg-white text-primary rounded-md shadow-sm whitespace-nowrap">Todos</button>
-            <button className="px-lg py-2 text-sm font-medium text-slate-500 hover:text-slate-700 transition-colors whitespace-nowrap">Superadmins</button>
-            <button className="px-lg py-2 text-sm font-medium text-slate-500 hover:text-slate-700 transition-colors whitespace-nowrap">Coordinadores</button>
-            <button className="px-lg py-2 text-sm font-medium text-slate-500 hover:text-slate-700 transition-colors whitespace-nowrap">Especialistas</button>
+            <button 
+              onClick={() => setSelectedRoleFilter('todos')}
+              className={`px-lg py-2 text-sm whitespace-nowrap transition-all duration-200 rounded-md ${
+                selectedRoleFilter === 'todos' 
+                  ? 'bg-white text-primary font-semibold shadow-sm' 
+                  : 'text-slate-500 hover:text-slate-700 font-medium'
+              }`}
+            >
+              Todos
+            </button>
+            <button 
+              onClick={() => setSelectedRoleFilter('superadmin')}
+              className={`px-lg py-2 text-sm whitespace-nowrap transition-all duration-200 rounded-md ${
+                selectedRoleFilter === 'superadmin' 
+                  ? 'bg-white text-primary font-semibold shadow-sm' 
+                  : 'text-slate-500 hover:text-slate-700 font-medium'
+              }`}
+            >
+              Superadmins
+            </button>
+            <button 
+              onClick={() => setSelectedRoleFilter('coordinador')}
+              className={`px-lg py-2 text-sm whitespace-nowrap transition-all duration-200 rounded-md ${
+                selectedRoleFilter === 'coordinador' 
+                  ? 'bg-white text-primary font-semibold shadow-sm' 
+                  : 'text-slate-500 hover:text-slate-700 font-medium'
+              }`}
+            >
+              Coordinadores
+            </button>
+            <button 
+              onClick={() => setSelectedRoleFilter('especialista')}
+              className={`px-lg py-2 text-sm whitespace-nowrap transition-all duration-200 rounded-md ${
+                selectedRoleFilter === 'especialista' 
+                  ? 'bg-white text-primary font-semibold shadow-sm' 
+                  : 'text-slate-500 hover:text-slate-700 font-medium'
+              }`}
+            >
+              Especialistas
+            </button>
           </div>
           <div className="flex items-center gap-3 w-full md:w-auto">
             <div className="relative flex-1 md:w-64">
               <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]" style={{ fontVariationSettings: "'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>filter_list</span>
-              <input className="w-full bg-white border border-slate-200 rounded-lg py-2 pl-10 pr-4 text-sm focus:ring-primary/20 focus:border-primary" placeholder="Filtrar por nombre..." type="text" />
+              <input 
+                className="w-full bg-white border border-slate-200 rounded-lg py-2 pl-10 pr-4 text-sm focus:ring-primary/20 focus:border-primary outline-none" 
+                placeholder="Filtrar por nombre..." 
+                type="text" 
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
             </div>
-            <button className="flex items-center gap-2 border border-slate-200 rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors">
-              <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>file_download</span>
-              <span>Exportar</span>
-            </button>
           </div>
         </div>
       </div>
@@ -223,7 +310,7 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {users.map((user) => (
+              {filteredUsers.map((user) => (
                 <tr key={user.id} className="hover:bg-slate-50/50 transition-colors">
                   <td className="px-lg py-4">
                     <div className="flex items-center gap-3">
@@ -309,7 +396,7 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
                   </td>
                 </tr>
               ))}
-              {users.length === 0 && (
+              {filteredUsers.length === 0 && (
                 <tr>
                   <td colSpan={6} className="px-lg py-8 text-center text-slate-500">No hay usuarios registrados.</td>
                 </tr>
@@ -320,7 +407,7 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
 
         {/* Table Footer / Pagination */}
         <div className="px-lg py-4 bg-slate-50 flex items-center justify-between border-t border-slate-200 mt-[120px]">
-          <p className="text-sm text-slate-500">Mostrando {users.length} usuarios</p>
+          <p className="text-sm text-slate-500">Mostrando {filteredUsers.length} usuarios</p>
           <div className="flex gap-2">
             <button className="p-2 border border-slate-200 rounded-lg bg-white text-slate-400 hover:text-slate-600 disabled:opacity-50" disabled>
               <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: "'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>chevron_left</span>
@@ -335,7 +422,7 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
 
       {/* Role Permissions Overview Card */}
       <div className="mt-xl grid grid-cols-1 lg:grid-cols-3 gap-lg mb-xl">
-        <div className="lg:col-span-2 bg-gradient-to-br from-primary to-blue-600 rounded-2xl p-xl text-white shadow-xl flex flex-col justify-between">
+        <div className={`${currentUserRole?.toLowerCase() === 'superadmin' ? 'lg:col-span-2' : 'lg:col-span-3'} bg-gradient-to-br from-primary to-blue-600 rounded-2xl p-xl text-white shadow-xl flex flex-col justify-between`}>
           <div>
             <h3 className="text-h3 font-h3 mb-sm">Resumen de Permisos</h3>
             <p className="text-blue-100 text-sm mb-lg max-w-2xl">Cada rol tiene accesos específicos definidos para garantizar la seguridad de la información de los pacientes y la integridad institucional.</p>
@@ -355,19 +442,21 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
             </div>
           </div>
         </div>
-        <div className="bg-white rounded-2xl p-xl shadow-sm border border-slate-200 flex flex-col items-center justify-center text-center">
-          <div className="w-16 h-16 rounded-full bg-blue-50 text-primary flex items-center justify-center mb-md">
-            <span className="material-symbols-outlined text-[32px]" style={{ fontVariationSettings: "'FILL' 1" }}>security</span>
+        {currentUserRole?.toLowerCase() === 'superadmin' && (
+          <div className="bg-white rounded-2xl p-xl shadow-sm border border-slate-200 flex flex-col items-center justify-center text-center">
+            <div className="w-16 h-16 rounded-full bg-blue-50 text-primary flex items-center justify-center mb-md">
+              <span className="material-symbols-outlined text-[32px]" style={{ fontVariationSettings: "'FILL' 1" }}>security</span>
+            </div>
+            <h3 className="font-h3 text-h3 text-slate-900 mb-xs">Seguridad</h3>
+            <p className="text-sm text-slate-500 mb-lg">Revisa los registros de auditoría para ver quién accedió a qué información y cuándo.</p>
+            <Link href="/admin_dashboard/seguridad" className="text-primary font-semibold text-sm hover:underline">Ver Registros de Auditoría</Link>
           </div>
-          <h3 className="font-h3 text-h3 text-slate-900 mb-xs">Seguridad</h3>
-          <p className="text-sm text-slate-500 mb-lg">Revisa los registros de auditoría para ver quién accedió a qué información y cuándo.</p>
-          <Link href="/admin_dashboard/seguridad" className="text-primary font-semibold text-sm hover:underline">Ver Registros de Auditoría</Link>
-        </div>
+        )}
       </div>
 
       {/* Contextual FAB */}
       <button 
-        onClick={() => { setEditingUser(null); setIsModalOpen(true); }}
+        onClick={handleOpenCreate}
         className="fixed bottom-8 right-8 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50"
       >
         <span className="material-symbols-outlined text-[28px]" style={{ fontVariationSettings: "'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>add</span>
@@ -460,7 +549,13 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
                         <select 
                           required
                           value={role}
-                          onChange={(e) => setRole(e.target.value)}
+                          onChange={(e) => {
+                            const newRole = e.target.value;
+                            setRole(newRole);
+                            if (newRole.toLowerCase() === 'superadmin') {
+                              setSede('');
+                            }
+                          }}
                           className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm outline-none bg-white appearance-none text-slate-800"
                         >
                           <option value="">Selecciona un rol</option>
