@@ -6,6 +6,9 @@ import { normalizeRole } from '@/lib/roles';
 import { logSecurityEvent } from '@/lib/utils/auditLogger';
 import { revalidatePath } from 'next/cache';
 
+const VALID_STATUSES = ['pending', 'confirmed', 'cancelled', 'assigned', 'completed'] as const;
+type AppointmentStatus = typeof VALID_STATUSES[number];
+
 export async function updateAppointment(
   appointmentId: string,
   data: {
@@ -61,7 +64,12 @@ export async function updateAppointment(
   // 3. Perform update using admin client to bypass RLS (since we already authorized)
   const adminSupabase = createAdminClient();
   const updatePayload: any = {};
-  if (data.status) updatePayload.status = data.status;
+  if (data.status) {
+    if (!VALID_STATUSES.includes(data.status as AppointmentStatus)) {
+      throw new Error(`Estado inválido: ${data.status}. Los estados permitidos son: ${VALID_STATUSES.join(', ')}`);
+    }
+    updatePayload.status = data.status;
+  }
   if (data.notes !== undefined) updatePayload.notes = data.notes;
   if (data.specialist_id !== undefined) updatePayload.specialist_id = data.specialist_id;
 
