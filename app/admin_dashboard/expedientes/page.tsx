@@ -1,6 +1,7 @@
 import React from 'react';
 import { createClient } from '@/lib/utils/supabase/server';
 import Link from 'next/link';
+import DownloadPDFButton from './DownloadPDFButton';
 
 function getRiskBadgeClasses(risk: string | null) {
   switch (risk?.toLowerCase()) {
@@ -279,7 +280,9 @@ export default async function ExpedientesPage({
 
                 return (
                   <tr key={assessment.id} className="hover:bg-slate-50 transition-colors group">
-                    <td className="px-6 py-4 text-sm text-slate-500">{assessment.folio_number}</td>
+                    <td className="px-6 py-4 text-sm text-slate-500">
+                      {`#NTEST-${assessment.conducted_at ? new Date(assessment.conducted_at).getFullYear() : new Date().getFullYear()}-${assessment.folio_number || 'N/A'}`}
+                    </td>
                     <td className="px-6 py-4">
                       <div className="flex flex-col">
                         <span className="text-sm font-medium text-slate-900">{child?.nombre || 'Desconocido'}</span>
@@ -303,16 +306,14 @@ export default async function ExpedientesPage({
                       {getStatusContent(status)}
                     </td>
                     <td className="px-6 py-4 text-right space-x-2">
-                      <Link 
+                      <Link
                         href={`/admin_dashboard/expedientes/${assessment.id}`}
-                        className="inline-block p-1.5 text-slate-400 hover:text-primary rounded-md hover:bg-slate-100 transition-colors" 
+                        className="inline-block p-1.5 text-slate-400 hover:text-primary rounded-md hover:bg-slate-100 transition-colors"
                         title="Ver Detalle"
                       >
                         <span className="material-symbols-outlined text-[20px]">visibility</span>
                       </Link>
-                      <button className="p-1.5 text-slate-400 hover:text-primary rounded-md hover:bg-slate-100 transition-colors" title="Descargar Reporte">
-                        <span className="material-symbols-outlined text-[20px]">download</span>
-                      </button>
+                      <DownloadPDFButton assessmentId={assessment.id} variant="icon" />
                     </td>
                   </tr>
                 );
@@ -363,11 +364,11 @@ export default async function ExpedientesPage({
                       <span className="material-symbols-outlined">chevron_left</span>
                     </button>
                   )}
-                  
+
                   <span className="relative inline-flex items-center px-4 py-2 border border-slate-300 bg-white text-sm font-medium text-slate-700">
                     Página {page} de {totalPages}
                   </span>
-                  
+
                   {hasNext ? (
                     <Link href={buildQueryString(page + 1)} className="relative inline-flex items-center px-2 py-2 rounded-r-md border border-slate-300 bg-white text-sm font-medium text-slate-500 hover:bg-slate-50">
                       <span className="sr-only">Siguiente</span>

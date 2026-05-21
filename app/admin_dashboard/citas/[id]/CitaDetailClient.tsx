@@ -200,7 +200,9 @@ export default function CitaDetailClient({
                 </div>
                 <div>
                   <h3 className="text-2xl font-semibold text-slate-900">{child?.nombre || 'Desconocido'}</h3>
-                  <p className="text-slate-500 text-sm">Expediente: #NTEST-2026-{assessment?.folio_number || 'N/A'}</p>
+                  <p className="text-slate-500 text-sm">
+                    Expediente: {`#NTEST-${assessment?.conducted_at ? new Date(assessment.conducted_at).getFullYear() : new Date().getFullYear()}-${assessment?.folio_number || 'N/A'}`}
+                  </p>
                 </div>
               </div>
               <span className={`px-4 py-1.5 rounded-full text-xs font-bold border uppercase tracking-wider ${riskInfo.classes}`}>

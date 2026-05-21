@@ -30,6 +30,7 @@ export default async function AppointmentDetailPage({
       assessments (
         id,
         folio_number,
+        conducted_at,
         risk_level,
         total_score,
         notes,

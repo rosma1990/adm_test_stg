@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useRouter } from 'next/navigation';
+import DownloadPDFButton from '../DownloadPDFButton';
 
 function getRiskLabel(risk: string | null) {
   switch (risk?.toLowerCase()) {
@@ -127,10 +128,7 @@ export default function ExpedienteDetailClient({
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <button className="inline-flex items-center px-4 py-2 bg-primary text-white text-sm font-medium rounded-xl hover:bg-blue-700 transition-all shadow-md">
-            <span className="material-symbols-outlined mr-2 text-[20px]">picture_as_pdf</span>
-            Descargar PDF
-          </button>
+          <DownloadPDFButton assessmentId={assessment?.id} variant="button" />
         </div>
       </div>
 
