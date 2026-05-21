@@ -3,6 +3,7 @@ import { createClient } from '@/lib/utils/supabase/server';
 import { redirect } from 'next/navigation';
 import { BarChart, DonutChart } from './charts';
 import { normalizeRole, hasAccess, getDefaultRoute } from '@/lib/roles';
+import { resolveInstitution } from '@/lib/institutions';
 
 // Helper to format dates
 const formatDate = (dateString: string) => {
@@ -31,14 +32,7 @@ export default async function AdminDashboardPage() {
   // Resolve Sede/Institution ID if not superadmin and has a registered sede
   let filterInstitucionId: string | null = null;
   if (userRole !== 'superadmin' && userMetadata.sede) {
-    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userMetadata.sede);
-    let instQuery = supabase.from('instituciones').select('id').eq('activa', true);
-    if (isUUID) {
-      instQuery = instQuery.eq('id', userMetadata.sede);
-    } else {
-      instQuery = instQuery.eq('nombre', userMetadata.sede);
-    }
-    const { data: inst } = await instQuery.maybeSingle();
+    const inst = await resolveInstitution(userMetadata.sede);
     if (inst) {
       filterInstitucionId = inst.id;
     }

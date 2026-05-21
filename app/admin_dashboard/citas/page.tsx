@@ -2,6 +2,30 @@ import React from 'react';
 import { createClient } from '@/lib/utils/supabase/server';
 import { normalizeRole } from '@/lib/roles';
 import CitasClient from './CitasClient';
+import { resolveInstitution } from '@/lib/institutions';
+
+interface AppointmentListItem {
+  id: string;
+  appointment_datetime: string;
+  status: string;
+  notes?: string;
+  institucion_id: string;
+  assessments?: {
+    id: string;
+    folio_number: string;
+    children?: {
+      id: string;
+      nombre: string;
+      sexo: string;
+      meses_edad: number;
+      parents?: {
+        id: string;
+        nombre: string;
+        telefono: string;
+      };
+    };
+  } | null;
+}
 
 export default async function CitasPage({
   searchParams,
@@ -31,20 +55,13 @@ export default async function CitasPage({
 
   let filterInstitucionId: string | null = null;
   if (userRole !== 'superadmin' && userMetadata.sede) {
-    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userMetadata.sede);
-    let instQuery = supabase.from('instituciones').select('id').eq('activa', true);
-    if (isUUID) {
-      instQuery = instQuery.eq('id', userMetadata.sede);
-    } else {
-      instQuery = instQuery.eq('nombre', userMetadata.sede);
-    }
-    const { data: inst } = await instQuery.maybeSingle();
+    const inst = await resolveInstitution(userMetadata.sede);
     if (inst) {
       filterInstitucionId = inst.id;
     }
   }
 
-  let query = supabase
+  const query = supabase
     .from('appointments')
     .select(`
       id,
@@ -70,7 +87,11 @@ export default async function CitasPage({
     `);
 
   if (filterInstitucionId) {
-    query = query.eq('institucion_id', filterInstitucionId);
+    query.eq('institucion_id', filterInstitucionId);
+  }
+
+  if (userRole !== 'superadmin') {
+    query.neq('status', 'cancelled');
   }
 
   const { data: rawAppointments, error } = await query
@@ -81,10 +102,11 @@ export default async function CitasPage({
     console.error("Error fetching appointments:", error);
   }
 
-  let filteredAppointments = (rawAppointments || []).filter(appt => {
+  const typedAppointments = rawAppointments as unknown as AppointmentListItem[];
+  const filteredAppointments = (typedAppointments || []).filter(appt => {
     if (!searchTerm) return true;
-    const childName = (appt.assessments as any)?.children?.nombre?.toLowerCase() || '';
-    const parentName = (appt.assessments as any)?.children?.parents?.nombre?.toLowerCase() || '';
+    const childName = appt.assessments?.children?.nombre?.toLowerCase() || '';
+    const parentName = appt.assessments?.children?.parents?.nombre?.toLowerCase() || '';
     return childName.includes(searchTerm) || parentName.includes(searchTerm);
   });
 
@@ -93,7 +115,7 @@ export default async function CitasPage({
   const today = new Date();
   const todayString = today.toISOString().split('T')[0];
   const todayCount = (rawAppointments || []).filter(a => {
-    if (!a.appointment_datetime) return false;
+    if (!a.appointment_datetime || a.status === 'cancelled') return false;
     return a.appointment_datetime.startsWith(todayString);
   }).length;
 
@@ -104,7 +126,7 @@ export default async function CitasPage({
   endOfWeek.setDate(startOfWeek.getDate() + 7);
   
   const weekCount = (rawAppointments || []).filter(a => {
-    if (!a.appointment_datetime) return false;
+    if (!a.appointment_datetime || a.status === 'cancelled') return false;
     const d = new Date(a.appointment_datetime);
     return d >= startOfWeek && d < endOfWeek;
   }).length;

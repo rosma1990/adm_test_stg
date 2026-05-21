@@ -1,10 +1,12 @@
 import { createClient } from '@/lib/utils/supabase/client';
 
-/**
- * Helper to convert an image URL into a Base64 Data URL using a Canvas.
- * Handles CORS cleanly by setting crossOrigin to anonymous.
- */
-async function getImageDataUrl(url: string): Promise<string> {
+interface ImageDataResult {
+  dataUrl: string;
+  width: number;
+  height: number;
+}
+
+async function getImageDataUrl(url: string): Promise<ImageDataResult> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.crossOrigin = 'anonymous';
@@ -20,7 +22,11 @@ async function getImageDataUrl(url: string): Promise<string> {
       ctx.drawImage(img, 0, 0);
       try {
         const dataUrl = canvas.toDataURL('image/png');
-        resolve(dataUrl);
+        resolve({
+          dataUrl,
+          width: img.naturalWidth,
+          height: img.naturalHeight
+        });
       } catch (err) {
         reject(err);
       }
@@ -193,9 +199,14 @@ export async function downloadAssessmentPDF(assessmentId: string): Promise<void>
 
   // 5. Try converting institution logo to base64
   let base64Logo: string | null = null;
+  let logoWidth = 0;
+  let logoHeight = 0;
   if (instLogoUrl) {
     try {
-      base64Logo = await getImageDataUrl(instLogoUrl);
+      const imgRes = await getImageDataUrl(instLogoUrl);
+      base64Logo = imgRes.dataUrl;
+      logoWidth = imgRes.width;
+      logoHeight = imgRes.height;
     } catch (err) {
       console.warn('Failed to load institution logo as base64, using fallback text:', err);
     }
@@ -248,9 +259,32 @@ export async function downloadAssessmentPDF(assessmentId: string): Promise<void>
     try {
       doc.setFillColor(255, 255, 255);
       doc.roundedRect(162, 14, 34, 22, 2, 2, 'F');
-      doc.addImage(base64Logo, 'PNG', 170, 16, 18, 18);
+      
+      let displayWidth = 18;
+      let displayHeight = 18;
+      
+      if (logoWidth > 0 && logoHeight > 0) {
+        const aspectRatio = logoWidth / logoHeight;
+        const maxW = 30; // Maximum allowed width (34 container width - 4 margin)
+        const maxH = 18; // Maximum allowed height (22 container height - 4 margin)
+        
+        if (aspectRatio > maxW / maxH) {
+          // Width limited
+          displayWidth = maxW;
+          displayHeight = maxW / aspectRatio;
+        } else {
+          // Height limited
+          displayHeight = maxH;
+          displayWidth = maxH * aspectRatio;
+        }
+      }
+      
+      const xPos = 179 - (displayWidth / 2); // Center horizontally in container (162 + 34/2 = 179)
+      const yPos = 25 - (displayHeight / 2); // Center vertically in container (14 + 22/2 = 25)
+      
+      doc.addImage(base64Logo, 'PNG', xPos, yPos, displayWidth, displayHeight);
     } catch {
-      // Empty white circle fallback
+      // Empty white fallback
     }
   } else {
     // Elegant fallback block on the right

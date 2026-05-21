@@ -4,6 +4,7 @@ import { createAdminClient } from '@/lib/utils/supabase/admin';
 import { createClient } from '@/lib/utils/supabase/server';
 import { revalidatePath } from 'next/cache';
 import { logSecurityEvent } from '@/lib/utils/auditLogger';
+import { resolveInstitution, cleanString } from '@/lib/institutions';
 
 async function getAdminUser() {
   const supabase = await createClient();
@@ -46,16 +47,11 @@ export async function createUser(formData: FormData) {
       return { success: false, error: 'Un coordinador no puede crear administradores globales' };
     }
     
-    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(callerSede);
-    let instQuery = supabase.from('instituciones').select('id, nombre').eq('activa', true);
-    if (isUUID) {
-      instQuery = instQuery.eq('id', callerSede);
-    } else {
-      instQuery = instQuery.eq('nombre', callerSede);
-    }
-    const { data: inst } = await instQuery.maybeSingle();
+    const inst = await resolveInstitution(callerSede);
     if (inst) {
-      if (rawData.sede !== inst.id && rawData.sede !== inst.nombre) {
+      const cleanInstName = cleanString(inst.nombre);
+      const cleanRawSede = cleanString(rawData.sede);
+      if (rawData.sede !== inst.id && cleanRawSede !== cleanInstName) {
         return { success: false, error: 'Un coordinador solo puede crear usuarios para su propia sede' };
       }
     } else {
@@ -131,16 +127,11 @@ export async function updateUser(userId: string, formData: FormData) {
       return { success: false, error: 'Un coordinador no puede promover a un administrador global' };
     }
 
-    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(callerSede);
-    let instQuery = supabase.from('instituciones').select('id, nombre').eq('activa', true);
-    if (isUUID) {
-      instQuery = instQuery.eq('id', callerSede);
-    } else {
-      instQuery = instQuery.eq('nombre', callerSede);
-    }
-    const { data: inst } = await instQuery.maybeSingle();
+    const inst = await resolveInstitution(callerSede);
     if (inst) {
-      if (updates.user_metadata.sede !== inst.id && updates.user_metadata.sede !== inst.nombre) {
+      const cleanInstName = cleanString(inst.nombre);
+      const cleanUpdatesSede = cleanString(updates.user_metadata.sede);
+      if (updates.user_metadata.sede !== inst.id && cleanUpdatesSede !== cleanInstName) {
         return { success: false, error: 'Un coordinador solo puede actualizar usuarios para su propia sede' };
       }
 
@@ -150,7 +141,11 @@ export async function updateUser(userId: string, formData: FormData) {
         return { success: false, error: 'Usuario no encontrado' };
       }
       const targetUserSede = targetUser.user.user_metadata?.sede;
-      if (targetUserSede !== inst.id && targetUserSede !== inst.nombre && targetUser.user.id !== caller.id) {
+      if (
+        targetUserSede !== inst.id &&
+        (!targetUserSede || cleanString(targetUserSede) !== cleanInstName) &&
+        targetUser.user.id !== caller.id
+      ) {
         return { success: false, error: 'No tienes permiso para modificar usuarios de otras sedes' };
       }
     } else {
@@ -162,12 +157,11 @@ export async function updateUser(userId: string, formData: FormData) {
     updates.password = password;
   }
 
-  // To truly prevent login, we can use ban_duration. If "Inactivo", ban for 10 years.
-  // If "Activo", remove ban.
   if (status === 'Inactivo') {
     updates.ban_duration = '876000h'; // 100 years
   } else if (status === 'Activo') {
     updates.ban_duration = 'none';
+    updates.user_metadata.failed_login_attempts = 0;
   }
 
   try {
@@ -232,21 +226,19 @@ export async function toggleUserStatus(userId: string, currentStatus: string) {
   const callerSede = callerMetadata.sede || '';
 
   if (callerRole === 'coordinador') {
-    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(callerSede);
-    let instQuery = supabase.from('instituciones').select('id, nombre').eq('activa', true);
-    if (isUUID) {
-      instQuery = instQuery.eq('id', callerSede);
-    } else {
-      instQuery = instQuery.eq('nombre', callerSede);
-    }
-    const { data: inst } = await instQuery.maybeSingle();
+    const inst = await resolveInstitution(callerSede);
     if (inst) {
+      const cleanInstName = cleanString(inst.nombre);
       const { data: targetUser, error: targetError } = await adminAuthClient.getUserById(userId);
       if (targetError || !targetUser) {
         return { success: false, error: 'Usuario no encontrado' };
       }
       const targetUserSede = targetUser.user.user_metadata?.sede;
-      if (targetUserSede !== inst.id && targetUserSede !== inst.nombre && targetUser.user.id !== caller.id) {
+      if (
+        targetUserSede !== inst.id &&
+        (!targetUserSede || cleanString(targetUserSede) !== cleanInstName) &&
+        targetUser.user.id !== caller.id
+      ) {
         return { success: false, error: 'No tienes permiso para modificar usuarios de otras sedes' };
       }
     } else {
@@ -258,6 +250,7 @@ export async function toggleUserStatus(userId: string, currentStatus: string) {
     updates.ban_duration = '876000h';
   } else {
     updates.ban_duration = 'none';
+    updates.user_metadata.failed_login_attempts = 0;
   }
 
   try {
@@ -266,7 +259,7 @@ export async function toggleUserStatus(userId: string, currentStatus: string) {
 
     updates.user_metadata = {
       ...currentUser.user.user_metadata,
-      status: newStatus,
+      ...updates.user_metadata,
     };
 
     const { data, error } = await adminAuthClient.updateUserById(userId, updates);

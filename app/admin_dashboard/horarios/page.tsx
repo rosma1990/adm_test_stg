@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { normalizeRole, hasAccess, getDefaultRoute } from '@/lib/roles';
 import { fetchInstitutionSchedule } from './actions';
 import HorariosClient from './HorariosClient';
+import { resolveInstitution } from '@/lib/institutions';
 
 export default async function HorariosPage() {
   const supabase = await createClient();
@@ -34,15 +35,10 @@ export default async function HorariosPage() {
 
   // ── 3. Resolve current user's sede ───────────────────────
   let userSedeId: string | null = null;
-  const userSedeMeta = user.user_metadata?.sede || '';
+  const userSedeMeta = user.user_metadata?.sede;
 
   if (userSedeMeta) {
-    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userSedeMeta);
-    let instQuery = adminSupabase.from('instituciones').select('id').eq('activa', true);
-    instQuery = isUUID
-      ? instQuery.eq('id', userSedeMeta)
-      : instQuery.eq('nombre', userSedeMeta);
-    const { data: inst } = await instQuery.maybeSingle();
+    const inst = await resolveInstitution(userSedeMeta);
     if (inst) userSedeId = inst.id;
   }
 

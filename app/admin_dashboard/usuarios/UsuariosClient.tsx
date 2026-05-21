@@ -113,10 +113,33 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
     }
   };
 
+  const handlePhoneChange = (val: string) => {
+    const digits = val.replace(/\D/g, '');
+    const truncated = digits.slice(0, 8);
+    let formatted = truncated;
+    if (truncated.length > 4) {
+      formatted = `${truncated.slice(0, 4)}-${truncated.slice(4)}`;
+    }
+    setPhone(formatted);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setErrorMsg('');
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      setErrorMsg('Por favor ingresa un correo electrónico válido (ej. usuario@dominio.com).');
+      setLoading(false);
+      return;
+    }
+
+    if (phone && !/^\d{4}-\d{4}$/.test(phone)) {
+      setErrorMsg('Por favor ingresa un número de teléfono válido en el formato XXXX-XXXX.');
+      setLoading(false);
+      return;
+    }
 
     const resolvedSede = role.toLowerCase() === 'superadmin' ? '' : sede;
 
@@ -527,9 +550,9 @@ export default function UsuariosClient({ initialUsers, instituciones, currentUse
                       <label className="text-sm font-medium text-slate-700 block">Teléfono</label>
                       <input 
                         value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
+                        onChange={(e) => handlePhoneChange(e.target.value)}
                         className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm outline-none text-slate-800" 
-                        placeholder="+502 0000-0000" 
+                        placeholder="0000-0000" 
                         type="tel"
                       />
                     </div>

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { createClient } from '@/lib/utils/supabase/client';
 import { useRouter } from 'next/navigation';
-import { logAuthEvent } from './actions';
+import { logAuthEvent, authenticateUserAction } from './actions';
 import { normalizeRole, getDefaultRoute } from '@/lib/roles';
 
 export default function LoginPage() {
@@ -69,15 +69,13 @@ export default function LoginPage() {
     try {
       setLoading(true);
       setErrorMsg('');
-      const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
-      if (error) {
-        await logAuthEvent(email, 'Fallido', error.message);
-        throw error;
+      
+      const result = await authenticateUserAction(email, password);
+      if (!result.success) {
+        setErrorMsg(result.error || 'Credenciales inválidas o error en el inicio de sesión');
+        return;
       }
-      await logAuthEvent(email, 'Éxito');
+
       // Redirect to role-appropriate landing page
       const { data: { user } } = await supabase.auth.getUser();
       const role = normalizeRole(user?.user_metadata?.role);
@@ -87,7 +85,7 @@ export default function LoginPage() {
       }
       router.push(getDefaultRoute(role));
     } catch (err: any) {
-      setErrorMsg('Credenciales inválidas o error en el inicio de sesión');
+      setErrorMsg('Error al iniciar sesión');
     } finally {
       setLoading(false);
     }

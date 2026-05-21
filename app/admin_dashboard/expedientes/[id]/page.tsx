@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { normalizeRole } from '@/lib/roles';
 import ExpedienteDetailClient from './ExpedienteDetailClient';
 import { logSecurityEvent } from '@/lib/utils/auditLogger';
+import { resolveInstitution } from '@/lib/institutions';
 
 export default async function ExpedienteDetailPage({
   params,
@@ -56,14 +57,7 @@ export default async function ExpedienteDetailPage({
   const userMetadata = user?.user_metadata || {};
   const userRole = normalizeRole(userMetadata.role);
   if (userRole !== 'superadmin' && userMetadata.sede) {
-    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userMetadata.sede);
-    let instQuery = supabase.from('instituciones').select('id').eq('activa', true);
-    if (isUUID) {
-      instQuery = instQuery.eq('id', userMetadata.sede);
-    } else {
-      instQuery = instQuery.eq('nombre', userMetadata.sede);
-    }
-    const { data: inst } = await instQuery.maybeSingle();
+    const inst = await resolveInstitution(userMetadata.sede);
     if (inst && assessment.institucion_id !== inst.id) {
       if (user) {
         await logSecurityEvent({

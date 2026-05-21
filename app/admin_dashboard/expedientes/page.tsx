@@ -2,6 +2,7 @@ import React from 'react';
 import { createClient } from '@/lib/utils/supabase/server';
 import Link from 'next/link';
 import DownloadPDFButton from './DownloadPDFButton';
+import { resolveInstitution } from '@/lib/institutions';
 
 function getRiskBadgeClasses(risk: string | null) {
   switch (risk?.toLowerCase()) {
@@ -85,6 +86,7 @@ export default async function ExpedientesPage({
   const riskFilter = resolvedSearchParams.risk as string || '';
   const dateStartStr = resolvedSearchParams.dateStart as string || '';
   const dateEndStr = resolvedSearchParams.dateEnd as string || '';
+  const childNameFilter = resolvedSearchParams.childName as string || '';
 
   let dateError = '';
   if (dateStartStr && dateEndStr && new Date(dateStartStr) > new Date(dateEndStr)) {
@@ -100,41 +102,60 @@ export default async function ExpedientesPage({
 
   let filterInstitucionId: string | null = null;
   if (role !== 'superadmin' && userMetadata.sede) {
-    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userMetadata.sede);
-    let instQuery = supabase.from('instituciones').select('id').eq('activa', true);
-    if (isUUID) {
-      instQuery = instQuery.eq('id', userMetadata.sede);
-    } else {
-      instQuery = instQuery.eq('nombre', userMetadata.sede);
-    }
-    const { data: inst } = await instQuery.maybeSingle();
+    const inst = await resolveInstitution(userMetadata.sede);
     if (inst) {
       filterInstitucionId = inst.id;
     }
   }
 
-  let query = supabase
-    .from('assessments')
-    .select(`
-      id,
-      folio_number,
-      conducted_at,
-      total_score,
-      risk_level,
-      sede,
-      children (
+  let query;
+  if (childNameFilter) {
+    query = supabase
+      .from('assessments')
+      .select(`
         id,
-        nombre,
-        sexo,
-        meses_edad
-      ),
-      appointments (
-        status
-      ),
-      instituciones (
-        nombre
-      )
-    `, { count: 'exact' });
+        folio_number,
+        conducted_at,
+        total_score,
+        risk_level,
+        sede,
+        children!inner (
+          id,
+          nombre,
+          sexo,
+          meses_edad
+        ),
+        appointments (
+          status
+        ),
+        instituciones (
+          nombre
+        )
+      `, { count: 'exact' });
+  } else {
+    query = supabase
+      .from('assessments')
+      .select(`
+        id,
+        folio_number,
+        conducted_at,
+        total_score,
+        risk_level,
+        sede,
+        children (
+          id,
+          nombre,
+          sexo,
+          meses_edad
+        ),
+        appointments (
+          status
+        ),
+        instituciones (
+          nombre
+        )
+      `, { count: 'exact' });
+  }
 
   if (filterInstitucionId) {
     query = query.eq('institucion_id', filterInstitucionId);
@@ -150,6 +171,10 @@ export default async function ExpedientesPage({
   if (dateEndStr && !dateError) {
     // Add 23:59:59 to include the whole day for the end date
     query = query.lte('conducted_at', `${dateEndStr}T23:59:59Z`);
+  }
+
+  if (childNameFilter) {
+    query = query.ilike('children.nombre', `%${childNameFilter}%`);
   }
 
   query = query.order('conducted_at', { ascending: false }).range(start, end);
@@ -171,6 +196,7 @@ export default async function ExpedientesPage({
     if (riskFilter) params.set('risk', riskFilter);
     if (dateStartStr) params.set('dateStart', dateStartStr);
     if (dateEndStr) params.set('dateEnd', dateEndStr);
+    if (childNameFilter) params.set('childName', childNameFilter);
     return `?${params.toString()}`;
   };
 
@@ -223,16 +249,18 @@ export default async function ExpedientesPage({
               <span className="material-symbols-outlined absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 pointer-events-none text-[18px]">expand_more</span>
             </div>
           </div>
-          {/* Sede */}
+          {/* Nombre del Niño */}
           <div className="flex flex-col gap-2">
-            <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Sede (Deshabilitado temporalmente)</label>
+            <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Nombre del Niño</label>
             <div className="relative">
-              <select disabled className="w-full pl-4 pr-10 py-2 bg-slate-100 border border-slate-200 rounded-lg outline-none text-slate-400 text-sm appearance-none">
-                <option value="">Todas las sedes</option>
-                <option value="central">Central</option>
-                <option value="norte">Norte</option>
-              </select>
-              <span className="material-symbols-outlined absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 pointer-events-none text-[18px]">expand_more</span>
+              <span className="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+              <input
+                name="childName"
+                defaultValue={childNameFilter}
+                className="w-full pl-10 pr-4 py-2 bg-white border border-slate-300 rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none text-slate-700 text-sm transition-colors"
+                placeholder="Buscar por nombre..."
+                type="text"
+              />
             </div>
           </div>
           {/* Specialist */}

@@ -4,6 +4,7 @@ import { createClient } from '@/lib/utils/supabase/server';
 import { redirect } from 'next/navigation';
 import { normalizeRole, hasAccess, getDefaultRoute } from '@/lib/roles';
 import UsuariosClient from './UsuariosClient';
+import { resolveInstitution, cleanString } from '@/lib/institutions';
 
 export default async function UsuariosPage() {
   // RBAC: Check role access
@@ -30,14 +31,7 @@ export default async function UsuariosPage() {
   let userSedeName: string | null = null;
   let userSedeId: string | null = null;
   if (currentUserRole !== 'superadmin' && currentUserSede) {
-    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(currentUserSede);
-    let instQuery = adminSupabase.from('instituciones').select('id, nombre').eq('activa', true);
-    if (isUUID) {
-      instQuery = instQuery.eq('id', currentUserSede);
-    } else {
-      instQuery = instQuery.eq('nombre', currentUserSede);
-    }
-    const { data: inst } = await instQuery.maybeSingle();
+    const inst = await resolveInstitution(currentUserSede);
     if (inst) {
       userSedeId = inst.id;
       userSedeName = inst.nombre;
@@ -100,10 +94,19 @@ export default async function UsuariosPage() {
 
     // If coordinator, filter user list by their sede
     if (currentUserRole === 'coordinador') {
+      const cleanUserSedeName = userSedeName ? cleanString(userSedeName) : '';
       formattedUsers = formattedUsers.filter((u) => {
         if (u.id === user?.id) return true; // Always show self
-        const userSede = u.sede;
-        return userSede === userSedeId || userSede === userSedeName;
+        const uSede = u.sede;
+        if (!uSede) return false;
+        
+        // Match UUID directly
+        if (userSedeId && uSede === userSedeId) return true;
+        
+        // Match normalized name
+        if (cleanUserSedeName && cleanString(uSede) === cleanUserSedeName) return true;
+        
+        return false;
       });
     }
   } else {

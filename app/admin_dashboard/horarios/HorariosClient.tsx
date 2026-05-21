@@ -98,6 +98,12 @@ export default function HorariosClient({
   );
   const [weekConfig, setWeekConfig] = useState<WeekConfig>(() => initWeekConfig(initialSchedule));
   const [savedWeekConfig, setSavedWeekConfig] = useState<WeekConfig>(() => initWeekConfig(initialSchedule));
+  const [beforeDays, setBeforeDays] = useState<number | null>(() => {
+    return initialSchedule[0]?.before_days ?? null;
+  });
+  const [savedBeforeDays, setSavedBeforeDays] = useState<number | null>(() => {
+    return initialSchedule[0]?.before_days ?? null;
+  });
   const [isPending, startTransition] = useTransition();
   const [isLoadingSchedule, setIsLoadingSchedule] = useState(false);
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
@@ -114,6 +120,9 @@ export default function HorariosClient({
     const newConfig = initWeekConfig(data || []);
     setWeekConfig(newConfig);
     setSavedWeekConfig(newConfig);
+    const loadedBeforeDays = data?.[0]?.before_days ?? null;
+    setBeforeDays(loadedBeforeDays);
+    setSavedBeforeDays(loadedBeforeDays);
     setIsLoadingSchedule(false);
   }, []);
 
@@ -159,7 +168,10 @@ export default function HorariosClient({
     }));
   };
 
-  const handleReset = () => setWeekConfig({ ...savedWeekConfig });
+  const handleReset = () => {
+    setWeekConfig({ ...savedWeekConfig });
+    setBeforeDays(savedBeforeDays);
+  };
 
   const handleSave = () => {
     if (!selectedInstitucionId) {
@@ -168,9 +180,10 @@ export default function HorariosClient({
     }
     startTransition(async () => {
       const daySchedules = weekConfigToSchedules(weekConfig);
-      const { success, error } = await saveInstitutionSchedule(selectedInstitucionId, daySchedules);
+      const { success, error } = await saveInstitutionSchedule(selectedInstitucionId, daySchedules, beforeDays);
       if (success) {
         setSavedWeekConfig({ ...weekConfig });
+        setSavedBeforeDays(beforeDays);
         showToast('success', '¡Horario guardado exitosamente!');
       } else {
         showToast('error', error || 'Error al guardar el horario.');
@@ -229,39 +242,97 @@ export default function HorariosClient({
         {/* ════ Left Column (8 cols) ════ */}
         <div className="col-span-12 lg:col-span-8 space-y-lg">
 
-          {/* Institution Selector */}
-          <div className="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant">
-            <div className="flex items-center gap-3 mb-md">
-              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
-                <span className="material-symbols-outlined">location_on</span>
+          {/* Top Row: Institution + Anticipation settings */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-lg">
+            {/* Institution Selector */}
+            <div className="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant flex flex-col justify-between min-h-[190px]">
+              <div className="space-y-md">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                    <span className="material-symbols-outlined">location_on</span>
+                  </div>
+                  <div>
+                    <h2 className="font-h3 text-h3 text-on-surface">Institución</h2>
+                    <p className="text-[12px] text-on-surface-variant">
+                      {isSuperadmin ? 'Selecciona la sede para configurar sus horarios' : 'Horarios para tu sede asignada'}
+                    </p>
+                  </div>
+                </div>
+
+                {isSuperadmin ? (
+                  <select id="institution-selector" value={selectedInstitucionId}
+                    onChange={e => handleInstitutionChange(e.target.value)}
+                    disabled={isLoadingSchedule}
+                    className="w-full bg-surface-container-low border border-outline-variant rounded-xl px-md py-sm font-label-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 transition disabled:opacity-60">
+                    {instituciones.map(inst => <option key={inst.id} value={inst.id}>{inst.nombre}</option>)}
+                  </select>
+                ) : (
+                  <div className="flex items-center gap-3 p-md bg-surface-container-low rounded-xl border border-outline-variant/50">
+                    <span className="material-symbols-outlined text-primary">business</span>
+                    <span className="font-label-md text-on-surface font-semibold truncate max-w-[150px] sm:max-w-none">{selectedInstitution?.nombre || 'Mi Institución'}</span>
+                    <span className="ml-auto text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full font-medium shrink-0">Tu sede</span>
+                  </div>
+                )}
               </div>
-              <div>
-                <h2 className="font-h3 text-h3 text-on-surface">Institución</h2>
-                <p className="text-[12px] text-on-surface-variant">
-                  {isSuperadmin ? 'Selecciona la sede para configurar sus horarios' : 'Configurando horarios para tu sede asignada'}
-                </p>
+
+              {isLoadingSchedule && (
+                <div className="mt-md flex items-center gap-2 text-on-surface-variant text-sm">
+                  <span className="w-3 h-3 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
+                  Cargando horarios…
+                </div>
+              )}
+            </div>
+
+            {/* Anticipation Configuration Card */}
+            <div className="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant flex flex-col justify-between min-h-[190px]">
+              <div className="space-y-md">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary shrink-0">
+                    <span className="material-symbols-outlined text-secondary">pending_actions</span>
+                  </div>
+                  <div>
+                    <h2 className="font-h3 text-h3 text-on-surface">Anticipación de Citas</h2>
+                    <p className="text-[12px] text-on-surface-variant">
+                      Días mínimos requeridos para agendar o reasentar.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="relative">
+                  <input
+                    id="before-days-input"
+                    type="number"
+                    min={0}
+                    max={365}
+                    value={beforeDays === null ? '' : beforeDays}
+                    placeholder="3"
+                    disabled={isLoadingSchedule}
+                    onChange={e => {
+                      const val = e.target.value === '' ? null : Math.max(0, parseInt(e.target.value) || 0);
+                      setBeforeDays(val);
+                    }}
+                    className="w-full bg-white border border-outline-variant rounded-lg pl-3 pr-24 py-2 text-[14px] font-medium text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 transition disabled:opacity-60"
+                  />
+                  <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-xs text-on-surface-variant/70 font-semibold bg-surface-container px-2 py-0.5 rounded">
+                    {beforeDays === null ? 'Default (3d)' : 'días'}
+                  </div>
+                </div>
+              </div>
+
+              <div className="text-[11px] text-on-surface-variant leading-relaxed">
+                {beforeDays === null || beforeDays === 3 ? (
+                  <span className="text-primary font-medium flex items-center gap-1">
+                    <span className="material-symbols-outlined text-[14px]">info</span>
+                    Predeterminado de <strong>3 días</strong> de anticipación.
+                  </span>
+                ) : (
+                  <span className="text-secondary font-medium flex items-center gap-1">
+                    <span className="material-symbols-outlined text-[14px]">check_circle</span>
+                    Configurado a <strong>{beforeDays} {beforeDays === 1 ? 'día' : 'días'}</strong> de anticipación.
+                  </span>
+                )}
               </div>
             </div>
-            {isSuperadmin ? (
-              <select id="institution-selector" value={selectedInstitucionId}
-                onChange={e => handleInstitutionChange(e.target.value)}
-                disabled={isLoadingSchedule}
-                className="w-full bg-surface-container-low border border-outline-variant rounded-xl px-md py-sm font-label-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20 transition disabled:opacity-60">
-                {instituciones.map(inst => <option key={inst.id} value={inst.id}>{inst.nombre}</option>)}
-              </select>
-            ) : (
-              <div className="flex items-center gap-3 p-md bg-surface-container-low rounded-xl border border-outline-variant/50">
-                <span className="material-symbols-outlined text-primary">business</span>
-                <span className="font-label-md text-on-surface font-semibold">{selectedInstitution?.nombre || 'Mi Institución'}</span>
-                <span className="ml-auto text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full font-medium">Tu sede</span>
-              </div>
-            )}
-            {isLoadingSchedule && (
-              <div className="mt-md flex items-center gap-2 text-on-surface-variant text-sm">
-                <span className="w-3 h-3 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
-                Cargando horarios…
-              </div>
-            )}
           </div>
 
           {/* Day Selector + Per-Day Slot Cards */}

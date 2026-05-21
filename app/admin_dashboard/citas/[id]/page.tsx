@@ -5,6 +5,13 @@ import { notFound } from 'next/navigation';
 import { normalizeRole } from '@/lib/roles';
 import CitaDetailClient from './CitaDetailClient';
 import { logSecurityEvent } from '@/lib/utils/auditLogger';
+import { resolveInstitution, cleanString } from '@/lib/institutions';
+
+export interface Specialist {
+  id: string;
+  name: string;
+  email: string;
+}
 
 export default async function AppointmentDetailPage({
   params,
@@ -16,7 +23,7 @@ export default async function AppointmentDetailPage({
   
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-
+ 
   const { data: appointment, error } = await supabase
     .from('appointments')
     .select(`
@@ -63,15 +70,13 @@ export default async function AppointmentDetailPage({
   // Resolve Sede / Institution ID if not superadmin and validate access
   const userMetadata = user?.user_metadata || {};
   const userRole = normalizeRole(userMetadata.role);
+  
+  if (userRole !== 'superadmin' && appointment.status === 'cancelled') {
+    notFound();
+  }
+
   if (userRole !== 'superadmin' && userMetadata.sede) {
-    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userMetadata.sede);
-    let instQuery = supabase.from('instituciones').select('id').eq('activa', true);
-    if (isUUID) {
-      instQuery = instQuery.eq('id', userMetadata.sede);
-    } else {
-      instQuery = instQuery.eq('nombre', userMetadata.sede);
-    }
-    const { data: inst } = await instQuery.maybeSingle();
+    const inst = await resolveInstitution(userMetadata.sede);
     if (inst && appointment.institucion_id !== inst.id) {
       if (user) {
         await logSecurityEvent({
@@ -102,20 +107,23 @@ export default async function AppointmentDetailPage({
   const adminAuthClient = createAdminClient().auth.admin;
   const { data: usersResult } = await adminAuthClient.listUsers({ perPage: 1000 });
   console.log('Fetched users count:', usersResult?.users?.length ?? 0);
-  let specialists: any[] = [];
-  let currentSpecialist: any = null;
+  let specialists: Specialist[] = [];
+  let currentSpecialist: Specialist | null = null;
   if (usersResult?.users && usersResult.users.length > 0) {
     const allUsers = usersResult.users;
     specialists = allUsers
       .filter(u => {
         const role = (u.user_metadata?.role || '').toLowerCase();
         if (role !== 'especialista') return false;
-        // Filter by institution: sede can be stored as UUID or institution name
         const userSede = u.user_metadata?.sede || '';
         if (!userSede) return false;
+        
+        const cleanUserSede = cleanString(userSede);
+        const cleanInstName = institutionName ? cleanString(institutionName) : '';
+
         return (
           userSede === appointment.institucion_id ||
-          (institutionName && userSede === institutionName)
+          (cleanInstName && cleanUserSede === cleanInstName)
         );
       })
       .map(u => ({
@@ -132,13 +140,30 @@ export default async function AppointmentDetailPage({
     currentSpecialist = specialists.find(s => s.id === appointment.specialist_id) || null;
   }
 
+  // Fetch institution schedule configurations (active weekdays & buffer lead days)
+  let institutionSchedules: { day_of_week: number; before_days: number | null }[] = [];
+  if (appointment.institucion_id) {
+    const { data: schedData, error: schedErr } = await supabase
+      .from('institution_schedules')
+      .select('day_of_week, before_days')
+      .eq('institucion_id', appointment.institucion_id);
+    if (schedErr) {
+      console.error('Error fetching schedules for rescheduling constraints:', schedErr);
+    } else {
+      institutionSchedules = schedData || [];
+    }
+  }
 
   console.log('Specialists passed to client (final):', specialists.length);
+  console.log('Institution schedules constraints count:', institutionSchedules.length);
+
   return (
     <CitaDetailClient 
       appointment={appointment} 
       specialists={specialists} 
       initialSpecialist={currentSpecialist} 
+      userRole={userRole}
+      institutionSchedules={institutionSchedules}
     />
   );
 }

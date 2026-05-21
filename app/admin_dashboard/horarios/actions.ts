@@ -4,6 +4,7 @@ import { createClient } from '@/lib/utils/supabase/server';
 import { createAdminClient } from '@/lib/utils/supabase/admin';
 import { normalizeRole } from '@/lib/roles';
 import { logSecurityEvent } from '@/lib/utils/auditLogger';
+import { resolveInstitution } from '@/lib/institutions';
 
 export type ScheduleSlot = {
   start_time: string;       // "HH:MM"
@@ -16,6 +17,7 @@ export type ScheduleSlot = {
 export type DaySchedule = {
   day_of_week: number; // 0=Dom … 6=Sab
   slots: ScheduleSlot[];
+  before_days?: number | null;
 };
 
 const DAY_NAMES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
@@ -33,6 +35,7 @@ export async function fetchInstitutionSchedule(
     .select(`
       id,
       day_of_week,
+      before_days,
       institution_schedule_slots (
         id,
         start_time,
@@ -52,6 +55,7 @@ export async function fetchInstitutionSchedule(
 
   const result: DaySchedule[] = (schedules || []).map((s: any) => ({
     day_of_week: s.day_of_week,
+    before_days: s.before_days ?? null,
     slots: (s.institution_schedule_slots || []).map((sl: any) => ({
       start_time: sl.start_time?.slice(0, 5) ?? '',
       end_time: sl.end_time?.slice(0, 5) ?? '',
@@ -71,7 +75,8 @@ export async function fetchInstitutionSchedule(
 // ─────────────────────────────────────────────────────────────
 export async function saveInstitutionSchedule(
   institucionId: string,
-  daySchedules: DaySchedule[]
+  daySchedules: DaySchedule[],
+  beforeDays: number | null
 ): Promise<{ success: boolean; error: string | null }> {
   const supabase = await createClient();
   const adminSupabase = createAdminClient();
@@ -89,10 +94,7 @@ export async function saveInstitutionSchedule(
 
   // Coordinador can only update their own sede
   if (userRole === 'coordinador') {
-    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userSede);
-    let instQuery = adminSupabase.from('instituciones').select('id').eq('activa', true);
-    instQuery = isUUID ? instQuery.eq('id', userSede) : instQuery.eq('nombre', userSede);
-    const { data: inst } = await instQuery.maybeSingle();
+    const inst = await resolveInstitution(userSede);
 
     if (!inst || inst.id !== institucionId) {
       await logSecurityEvent({
@@ -163,6 +165,7 @@ export async function saveInstitutionSchedule(
   const scheduleRows = activeDaySchedules.map(d => ({
     institucion_id: institucionId,
     day_of_week: d.day_of_week,
+    before_days: beforeDays,
   }));
 
   const { data: insertedSchedules, error: insSchErr } = await adminSupabase
