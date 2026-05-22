@@ -230,9 +230,9 @@ export default async function ExpedientesPage({
           {/* Date Range */}
           <div className="flex flex-col gap-2 relative">
             <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Fecha Test (Desde - Hasta)</label>
-            <div className="flex gap-2">
-              <input name="dateStart" defaultValue={dateStartStr} className={`w-full px-2 py-2 bg-white border ${dateError ? 'border-red-400' : 'border-slate-300'} rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none text-slate-700 text-sm transition-colors`} type="date" title="Fecha de inicio" />
-              <input name="dateEnd" defaultValue={dateEndStr} className={`w-full px-2 py-2 bg-white border ${dateError ? 'border-red-400' : 'border-slate-300'} rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none text-slate-700 text-sm transition-colors`} type="date" title="Fecha de fin" />
+            <div className="flex flex-col sm:flex-row gap-2 w-full">
+              <input name="dateStart" defaultValue={dateStartStr} className={`w-full min-w-0 px-2 py-2 bg-white border ${dateError ? 'border-red-400' : 'border-slate-300'} rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none text-slate-700 text-sm transition-colors`} type="date" title="Fecha de inicio" />
+              <input name="dateEnd" defaultValue={dateEndStr} className={`w-full min-w-0 px-2 py-2 bg-white border ${dateError ? 'border-red-400' : 'border-slate-300'} rounded-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none text-slate-700 text-sm transition-colors`} type="date" title="Fecha de fin" />
             </div>
             {dateError && <span className="absolute -bottom-5 left-0 text-[10px] text-red-500 whitespace-nowrap">{dateError}</span>}
           </div>

@@ -164,6 +164,7 @@ export default function CitaDetailClient({
   const [searchSpecialist, setSearchSpecialist] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [toastMsg, setToastMsg] = useState<{ text: string, type: 'success' | 'error' } | null>(null);
+  const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
 
   // States for rescheduling
   const [isRescheduleModalOpen, setIsRescheduleModalOpen] = useState(false);
@@ -267,13 +268,13 @@ export default function CitaDetailClient({
   };
 
   const handleCancelAppointment = async () => {
-    if (!confirm('¿Estás seguro de que deseas cancelar esta cita?')) return;
     setIsSaving(true);
     try {
       await updateAppointment(appointment.id, {
         status: 'cancelled'
       });
       setAppointmentStatus('cancelled');
+      setIsCancelModalOpen(false);
       showToast('Cita cancelada con éxito', 'success');
       if (userRole !== 'superadmin') {
         setTimeout(() => {
@@ -670,7 +671,7 @@ export default function CitaDetailClient({
                   </button>
                   <div className="h-px bg-slate-100 my-2"></div>
                   <button
-                    onClick={handleCancelAppointment}
+                    onClick={() => setIsCancelModalOpen(true)}
                     disabled={isSaving}
                     className="w-full py-3 bg-transparent text-red-650 font-bold text-sm hover:bg-red-50 rounded-xl transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                   >
@@ -1007,6 +1008,66 @@ export default function CitaDetailClient({
                 className="px-4 py-2 bg-primary text-white hover:bg-blue-700 rounded-lg text-xs font-semibold transition-colors shadow-sm disabled:opacity-50"
               >
                 {isSaving ? 'Reagendando...' : 'Confirmar'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Cancel Confirmation Modal */}
+      {isCancelModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm transition-opacity duration-300">
+          <div 
+            style={{ width: '450px', minWidth: '320px', maxWidth: '100vw' }}
+            className="bg-white rounded-2xl shadow-2xl border border-slate-100 flex flex-col overflow-hidden animate-fade-in"
+          >
+            {/* Header */}
+            <div className="p-6 border-b border-slate-100 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-red-650">
+                  <span className="material-symbols-outlined text-2xl font-semibold">warning</span>
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-slate-950">Cancelar Cita</h3>
+                  <p className="text-xs text-slate-500 mt-1">Confirmar cancelación</p>
+                </div>
+              </div>
+              <button
+                onClick={() => setIsCancelModalOpen(false)}
+                className="text-slate-400 hover:text-slate-600 transition-colors p-1.5 hover:bg-slate-50 rounded-lg"
+              >
+                <span className="material-symbols-outlined">close</span>
+              </button>
+            </div>
+
+            {/* Body */}
+            <div className="p-6 bg-slate-50/50 space-y-4">
+              <p className="text-sm text-slate-600 leading-relaxed">
+                ¿Estás seguro de que deseas cancelar la cita para el paciente <strong className="text-slate-800 font-semibold">{child?.nombre || 'Desconocido'}</strong>?
+              </p>
+              
+              <div className="bg-red-50 border border-red-100 rounded-xl p-4 flex gap-3">
+                <span className="material-symbols-outlined text-red-600 text-[20px] shrink-0">info</span>
+                <div className="text-xs text-red-800 leading-relaxed">
+                  Las citas canceladas se ocultarán de los calendarios activos. Solo los administradores podrán habilitarlas de nuevo si es necesario.
+                </div>
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-3">
+              <button
+                onClick={() => setIsCancelModalOpen(false)}
+                className="px-4 py-2 border border-slate-200 text-slate-600 hover:bg-slate-100 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+              >
+                Mantener cita
+              </button>
+              <button
+                onClick={handleCancelAppointment}
+                disabled={isSaving}
+                className="px-4 py-2 bg-red-600 text-white hover:bg-red-700 rounded-lg text-xs font-semibold transition-colors shadow-sm disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
+              >
+                {isSaving ? 'Cancelando...' : 'Sí, cancelar cita'}
               </button>
             </div>
           </div>

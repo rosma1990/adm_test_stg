@@ -70,10 +70,6 @@ export default async function AppointmentDetailPage({
   // Resolve Sede / Institution ID if not superadmin and validate access
   const userMetadata = user?.user_metadata || {};
   const userRole = normalizeRole(userMetadata.role);
-  
-  if (userRole !== 'superadmin' && appointment.status === 'cancelled') {
-    notFound();
-  }
 
   if (userRole !== 'superadmin' && userMetadata.sede) {
     const inst = await resolveInstitution(userMetadata.sede);

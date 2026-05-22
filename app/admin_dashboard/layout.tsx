@@ -55,19 +55,19 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       />
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col ml-0 md:ml-[280px] h-screen">
+      <div className="flex-1 flex flex-col ml-0 md:ml-[280px] h-screen min-w-0 overflow-x-hidden">
         {/* TopNavBar */}
         <header className="fixed top-0 right-0 left-0 md:left-[280px] h-16 flex justify-between items-center px-4 md:px-8 z-30 bg-white border-b border-slate-200 shadow-sm font-inter antialiased text-sm font-medium">
           <div className="flex items-center flex-1">
             {/* Spacer for mobile hamburger button */}
             <div className="w-12 md:hidden"></div>
           </div>
-          <div className="flex items-center space-x-2 md:space-x-3">
-            <div className="flex flex-col text-right mr-1.5">
-              <span className="text-xs font-semibold text-slate-800 leading-tight">
+          <div className="flex items-center space-x-2 md:space-x-3 min-w-0">
+            <div className="flex flex-col text-right mr-1.5 min-w-0">
+              <span className="text-xs font-semibold text-slate-800 leading-tight max-w-[120px] sm:max-w-[240px] truncate block" title={userName}>
                 {userName}
               </span>
-              <span className="text-[10px] text-slate-500 leading-tight font-medium uppercase tracking-wider mt-0.5">
+              <span className="text-[10px] text-slate-500 leading-tight font-medium uppercase tracking-wider mt-0.5 truncate block">
                 {roleLabel}
               </span>
             </div>
